@@ -1,0 +1,2435 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>古早味蛋餅職人：醜綠豆店長直式手機版</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-stall: #171412;
+      --steel-light: #e4e4e7;
+      --steel-mid: #a1a1aa;
+      --steel-dark: #52525b;
+      --warm-amber: #f59e0b;
+      --bean-green: #8c9678;
+      --bean-cream: #fbf4d8;
+      --font-xs: clamp(12px, 3.1vw, 14px);
+      --font-sm: clamp(13px, 3.4vw, 16px);
+      --font-md: clamp(15px, 3.9vw, 18px);
+      --font-lg: clamp(17px, 4.4vw, 22px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: radial-gradient(circle at center, #292524 0%, #0c0a09 100%);
+      font-family: 'Noto Sans TC', 'Inter', system-ui, -apple-system, sans-serif;
+      color: #fafaf9;
+      touch-action: none;
+    }
+
+    /* 304 拉絲不鏽鋼金屬質感 */
+    .stainless-panel {
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.045) 0px,
+          rgba(255, 255, 255, 0.045) 1px,
+          rgba(0, 0, 0, 0.045) 1px,
+          rgba(0, 0, 0, 0.045) 3px
+        ),
+        linear-gradient(180deg, #52525b 0%, #3f3f46 50%, #27272a 100%);
+      border: 1.5px solid #71717a;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 12px rgba(0, 0, 0, 0.55);
+    }
+
+    /* 嵌入式 GN 備料槽與高可讀性大字按鈕 */
+    .gn-pan {
+      position: relative;
+      background: linear-gradient(165deg, #27272a 0%, #18181b 100%);
+      border: 2px solid #71717a;
+      border-radius: 14px;
+      box-shadow:
+        inset 0 4px 9px rgba(0, 0, 0, 0.85),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.16),
+        0 2px 5px rgba(0, 0, 0, 0.45);
+      transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      cursor: pointer;
+      min-height: 50px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 3px;
+    }
+
+    .gn-pan:active {
+      transform: scale(0.95);
+    }
+
+    .gn-pan.active {
+      border-color: #fbbf24;
+      background: linear-gradient(165deg, #422006 0%, #1c1917 100%);
+      box-shadow:
+        inset 0 2px 6px rgba(0, 0, 0, 0.65),
+        0 0 0 2.5px rgba(251, 191, 36, 0.65),
+        0 6px 14px rgba(245, 158, 11, 0.35);
+    }
+
+    /* 傳統紅線手寫早餐店點菜單 */
+    .order-paper {
+      background: #fffbeb;
+      color: #1c1917;
+      background-image: linear-gradient(to bottom, transparent 92%, rgba(220, 38, 38, 0.22) 93%);
+      background-size: 100% 26px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
+      border-top: 5px solid #dc2626;
+    }
+
+    /* 瓦斯爐火旋鈕 */
+    .heat-btn {
+      font-size: var(--font-xs);
+      font-weight: 800;
+      padding: 5px 9px;
+      border-radius: 10px;
+      border: 1.5px solid #57534e;
+      background: #292524;
+      color: #e7e5e4;
+      transition: all 0.15s ease;
+      min-height: 34px;
+      cursor: pointer;
+    }
+
+    .heat-btn.active {
+      border-color: #fbbf24;
+      background: linear-gradient(180deg, #ea580c 0%, #9a3412 100%);
+      color: #ffffff;
+      box-shadow: 0 0 12px rgba(234, 88, 12, 0.65);
+    }
+
+    /* 手機直式三層單手操作佈局，寬螢幕時自動置中呈現手機直式視框 */
+    #app-shell {
+      width: 100%;
+      max-width: 480px;
+      height: 100dvh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-stall);
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      padding-left: env(safe-area-inset-left, 0px);
+      padding-right: env(safe-area-inset-right, 0px);
+    }
+
+    @media (min-width: 500px) {
+      #app-shell {
+        border-left: 2px solid #44403c;
+        border-right: 2px solid #44403c;
+        box-shadow: 0 0 48px rgba(0, 0, 0, 0.9);
+      }
+    }
+
+    #workstation-body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 4px 6px 6px 6px;
+    }
+
+    #stage-wrapper {
+      position: relative;
+      flex: 1;
+      min-height: 200px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid #57534e;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+      background: #1c1917;
+    }
+
+    #dock-wrapper {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="app-shell">
+    <!-- 頂部高可讀性狀態列 HUD -->
+    <header class="flex items-center justify-between gap-2 px-2.5 py-1.5 bg-stone-900/95 border-b border-stone-700/90 shrink-0 z-20">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-amber-500/20 border border-amber-400/50 text-lg shrink-0">🥚</span>
+        <div class="min-w-0">
+          <h1 class="font-black tracking-tight text-amber-300 truncate leading-tight" style="font-size: var(--font-md);">
+            古早味蛋餅職人
+          </h1>
+          <p id="step-guide-banner" class="text-stone-200 font-bold truncate leading-tight" style="font-size: var(--font-xs);">
+            步驟 1：先開爐火預熱黑鑄鐵煎台
+          </p>
+        </div>
+      </div>
+
+      <!-- 右側功能按鈕群 -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btn-toggle-order" type="button" class="px-2.5 py-1.5 rounded-xl bg-amber-500 text-stone-950 font-black shadow active:scale-95 transition flex items-center gap-1" style="font-size: var(--font-xs);">
+          <span>📋 點菜單</span>
+        </button>
+
+        <button id="btn-mode" type="button" class="px-2.5 py-1.5 rounded-xl bg-stone-800 border border-stone-600 text-stone-100 font-bold active:scale-95 transition" style="font-size: var(--font-xs);">
+          營業中
+        </button>
+
+        <button id="btn-lighting" type="button" class="px-2 py-1.5 rounded-xl bg-stone-800 border border-stone-600 text-amber-200 font-bold active:scale-95 transition" style="font-size: var(--font-xs);" aria-label="切換光影氛圍">
+          ☀️
+        </button>
+
+        <button id="btn-sound" type="button" class="px-2 py-1.5 rounded-xl bg-stone-800 border border-stone-600 text-stone-100 font-bold active:scale-95 transition" style="font-size: var(--font-xs);" aria-label="切換音效">
+          🔊
+        </button>
+      </div>
+    </header>
+
+    <!-- 可展開傳統紅線點菜單浮層 -->
+    <div id="order-drawer" class="hidden fixed top-14 left-3 right-3 max-w-md mx-auto z-40 order-paper rounded-2xl p-3.5 transition-all">
+      <div class="flex items-center justify-between border-b-2 border-red-600 pb-1.5 mb-2">
+        <span class="font-black text-red-700" style="font-size: var(--font-md);">🧾 醜綠豆早餐舖・點菜單</span>
+        <span id="order-score-badge" class="px-2 py-0.5 rounded-full bg-red-600 text-white font-bold" style="font-size: var(--font-xs);">累計 0 份</span>
+      </div>
+      <div class="space-y-1.5 font-bold" style="font-size: var(--font-sm);">
+        <div class="flex justify-between">
+          <span class="text-stone-600">指定餅皮：</span>
+          <span id="order-crust-text" class="text-red-700 font-black">🥣 古早粉漿</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-stone-600">指定配料：</span>
+          <span id="order-topping-text" class="text-emerald-800 font-black">🥒 新鮮節瓜 ＋ 蔥花</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-stone-600">指定醬料：</span>
+          <span id="order-sauce-text" class="text-amber-900 font-black">🧄 蒜蓉醬油膏</span>
+        </div>
+      </div>
+      <div class="mt-2.5 pt-2 border-t border-red-300 flex justify-between items-center">
+        <span class="text-stone-600 font-bold" style="font-size: var(--font-xs);">點擊出餐即可結算評價</span>
+        <button id="btn-close-order" type="button" class="px-3 py-1 rounded-lg bg-stone-800 text-white font-bold" style="font-size: var(--font-xs);">收起</button>
+      </div>
+    </div>
+
+    <!-- 主工作台（手機直式三層單手架構） -->
+    <main id="workstation-body">
+      <!-- 中央寫實煎台與檜木出餐檯畫布區 -->
+      <section id="stage-wrapper">
+        <canvas id="gameCanvas" class="block w-full h-full"></canvas>
+
+        <!-- 煎台前緣瓦斯爐火與溫度計控制列 -->
+        <div id="stove-bar" class="absolute bottom-2 left-2 right-2 flex flex-wrap items-center justify-between gap-1.5 px-2.5 py-1.5 rounded-2xl bg-stone-950/90 backdrop-blur-md border border-stone-700/90 z-10">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center gap-1 font-black text-amber-300" style="font-size: var(--font-sm);">
+              🌡️ <span id="temp-readout">28°C</span>
+            </span>
+            <span id="flame-badge" class="px-2 py-0.5 rounded-lg bg-stone-800 text-stone-300 font-bold" style="font-size: var(--font-xs);">關火</span>
+          </div>
+
+          <div class="flex items-center gap-1">
+            <button type="button" class="heat-btn active" data-heat="0">關火</button>
+            <button type="button" class="heat-btn" data-heat="1">小火</button>
+            <button type="button" class="heat-btn" data-heat="2">中火</button>
+            <button type="button" class="heat-btn" data-heat="3">大火</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 底部雙組不鏽鋼備料與廚具區 -->
+      <div id="dock-wrapper">
+        <!-- 第一區：餅皮三選一 ＋ 核心備料（含新鮮節瓜） -->
+        <section id="left-prep-dock" class="stainless-panel rounded-2xl p-1.5">
+          <div class="flex items-center justify-between px-1.5 pb-1">
+            <span class="font-black text-amber-200 tracking-wide" style="font-size: var(--font-xs);">🥣 餅皮選擇 ＆ 新鮮備料</span>
+            <span id="active-crust-pill" class="px-2 py-0.5 rounded-full bg-amber-500/25 border border-amber-400/50 text-amber-200 font-extrabold" style="font-size: var(--font-xs);">目前：古早粉漿</span>
+          </div>
+
+          <!-- 三種餅皮切換列：古早粉漿 / 酥脆豆皮 / 黃金脆皮 -->
+          <div class="grid grid-cols-3 gap-1.5 mb-1.5">
+            <button type="button" class="gn-pan active crust-select-btn" data-crust="batter">
+              <span class="text-lg leading-none">🥣</span>
+              <span class="font-black text-amber-200 mt-0.5" style="font-size: var(--font-xs);">古早粉漿</span>
+            </button>
+            <button type="button" class="gn-pan crust-select-btn" data-crust="yuba">
+              <span class="text-lg leading-none">📜</span>
+              <span class="font-black text-amber-200 mt-0.5" style="font-size: var(--font-xs);">酥脆豆皮</span>
+            </button>
+            <button type="button" class="gn-pan crust-select-btn" data-crust="crispy">
+              <span class="text-lg leading-none">🥐</span>
+              <span class="font-black text-amber-200 mt-0.5" style="font-size: var(--font-xs);">黃金脆皮</span>
+            </button>
+          </div>
+
+          <!-- 五格食材槽：沙拉油 / 下餅皮 / 紅殼蛋 / 三星蔥 / 新鮮節瓜(可切換) -->
+          <div class="grid grid-cols-5 gap-1">
+            <button type="button" class="gn-pan tool-btn active" data-tool="oil">
+              <span class="text-base leading-none">🫗</span>
+              <span class="font-extrabold text-stone-100 mt-0.5" style="font-size: var(--font-xs);">沙拉油</span>
+            </button>
+            <button type="button" class="gn-pan tool-btn" data-tool="base">
+              <span id="base-tool-icon" class="text-base leading-none">🥄</span>
+              <span id="base-tool-label" class="font-extrabold text-amber-300 mt-0.5" style="font-size: var(--font-xs);">倒粉漿</span>
+            </button>
+            <button type="button" class="gn-pan tool-btn" data-tool="egg">
+              <span class="text-base leading-none">🥚</span>
+              <span class="font-extrabold text-stone-100 mt-0.5" style="font-size: var(--font-xs);">紅殼蛋</span>
+            </button>
+            <button type="button" class="gn-pan tool-btn" data-tool="scallion">
+              <span class="text-base leading-none">🌿</span>
+              <span class="font-extrabold text-emerald-300 mt-0.5" style="font-size: var(--font-xs);">三星蔥</span>
+            </button>
+            <div class="relative">
+              <button type="button" class="gn-pan tool-btn w-full h-full" data-tool="topping" id="btn-topping-slot">
+                <span id="topping-icon" class="text-base leading-none">🥒</span>
+                <span id="topping-label" class="font-extrabold text-lime-300 mt-0.5" style="font-size: var(--font-xs);">節瓜片</span>
+              </button>
+              <button type="button" id="btn-cycle-topping" title="切換配料" class="absolute -top-1.5 -right-1 w-6 h-6 rounded-full bg-emerald-600 border border-emerald-200 text-white font-black text-xs flex items-center justify-center shadow active:scale-90">
+                ↻
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 第二區：職人廚具 ＆ 古早味醬料與出餐 -->
+        <section id="right-tools-dock" class="stainless-panel rounded-2xl p-1.5">
+          <div class="flex items-center justify-between px-1.5 pb-1">
+            <span class="font-black text-stone-200 tracking-wide" style="font-size: var(--font-xs);">🍳 職人廚具 ＆ 醬料出餐</span>
+            <button type="button" id="btn-serve-now" class="px-2.5 py-0.5 rounded-full bg-emerald-500 text-stone-950 font-black shadow active:scale-95 transition" style="font-size: var(--font-xs);">
+              ✨ 出餐給客人
+            </button>
+          </div>
+
+          <div class="grid grid-cols-6 gap-1">
+            <button type="button" class="gn-pan tool-btn" data-tool="spatula">
+              <span class="text-base leading-none">🍳</span>
+              <span class="font-extrabold text-stone-100 mt-0.5" style="font-size: var(--font-xs);">煎鏟翻捲</span>
+            </button>
+            <button type="button" class="gn-pan tool-btn" data-tool="knife">
+              <span class="text-base leading-none">🔪</span>
+              <span class="font-extrabold text-stone-100 mt-0.5" style="font-size: var(--font-xs);">切餅刀</span>
+            </button>
+            <button type="button" class="gn-pan tool-btn" data-tool="soy">
+              <span class="text-base leading-none">🧄</span>
+              <span class="font-extrabold text-amber-200 mt-0.5" style="font-size: var(--font-xs);">醬油膏</span>
+            </button>
+            <button type="button" class="gn-pan tool-btn" data-tool="chili">
+              <span class="text-base leading-none">🌶️</span>
+              <span class="font-extrabold text-rose-300 mt-0.5" style="font-size: var(--font-xs);">甜辣醬</span>
+            </button>
+            <button type="button" class="gn-pan tool-btn" data-tool="sesame">
+              <span class="text-base leading-none">🌾</span>
+              <span class="font-extrabold text-yellow-200 mt-0.5" style="font-size: var(--font-xs);">白芝麻</span>
+            </button>
+            <button type="button" class="gn-pan tool-btn" data-tool="scraper">
+              <span class="text-base leading-none">🧹</span>
+              <span class="font-extrabold text-stone-300 mt-0.5" style="font-size: var(--font-xs);">清煎台</span>
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- 出餐鑑賞評價彈窗 -->
+  <div id="review-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-stone-900 border-2 border-amber-400/80 rounded-3xl p-5 shadow-2xl text-stone-100">
+      <div class="flex items-center justify-between border-b border-stone-700 pb-3 mb-3">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-black" style="font-size: var(--font-xs);">醜綠豆店長・職人成品鑑賞</span>
+          <h2 id="review-title" class="font-black text-amber-300 mt-1" style="font-size: var(--font-lg);">古早味粉漿節瓜蛋餅</h2>
+        </div>
+        <div id="review-stars" class="text-2xl tracking-wider">⭐⭐⭐⭐⭐</div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5 mb-3" style="font-size: var(--font-sm);">
+        <div class="bg-stone-800/90 rounded-2xl p-2.5 border border-stone-700">
+          <div class="text-stone-400 font-bold" style="font-size: var(--font-xs);">餅皮火候口感</div>
+          <div id="review-crust-stat" class="font-black text-amber-200 mt-0.5">外酥內 Q 彈</div>
+        </div>
+        <div class="bg-stone-800/90 rounded-2xl p-2.5 border border-stone-700">
+          <div class="text-stone-400 font-bold" style="font-size: var(--font-xs);">蛋香與配料搭配</div>
+          <div id="review-topping-stat" class="font-black text-emerald-300 mt-0.5">鮮甜節瓜脆嫩</div>
+        </div>
+      </div>
+
+      <div class="bg-amber-950/45 border border-amber-500/40 rounded-2xl p-3 mb-4">
+        <p id="review-comment" class="text-amber-100 font-bold leading-relaxed" style="font-size: var(--font-sm);">
+          「啾啾！這個焦香冰花邊緣跟水潤節瓜太完美啦，客人都豎起大拇指！」
+        </p>
+      </div>
+
+      <button id="btn-next-order" type="button" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 text-stone-950 font-black shadow-lg active:scale-98 transition" style="font-size: var(--font-md);">
+        接下一張訂單 🍳
+      </button>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * 1. 畫布安全幾何防護與相容性墊片
+     * ============================================================================
+     */
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+
+    if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D.prototype.roundRect) {
+      CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, radii) {
+        const r = typeof radii === 'number' ? radii : (Array.isArray(radii) ? radii[0] : 0);
+        const rr = Math.max(0, Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2));
+        this.moveTo(x + rr, y);
+        this.arcTo(x + w, y, x + w, y + h, rr);
+        this.arcTo(x + w, y + h, x, y + h, rr);
+        this.arcTo(x, y + h, x, y, rr);
+        this.arcTo(x, y, x + w, y, rr);
+        this.closePath();
+        return this;
+      };
+    }
+
+    function safeArc(context, x, y, r, start = 0, end = Math.PI * 2, ccw = false) {
+      context.arc(x, y, Math.max(0.5, r), start, end, ccw);
+    }
+
+    function safeEllipse(context, x, y, rx, ry, rot = 0, start = 0, end = Math.PI * 2) {
+      context.ellipse(x, y, Math.max(0.5, rx), Math.max(0.5, ry), rot, start, end);
+    }
+
+    function safeRadialGradient(context, x0, y0, r0, x1, y1, r1) {
+      const safeR0 = Math.max(0.1, r0);
+      const safeR1 = Math.max(safeR0 + 0.5, r1);
+      return context.createRadialGradient(x0, y0, safeR0, x1, y1, safeR1);
+    }
+
+    function triggerHaptic(ms = 15) {
+      try {
+        if (navigator && typeof navigator.vibrate === 'function') {
+          navigator.vibrate(ms);
+        }
+      } catch (e) {
+        // 忽略無震動權限環境
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 2. Web Audio API 程序化擬真音效引擎
+     * ============================================================================
+     */
+    const SoundEngine = {
+      ctx: null,
+      enabled: true,
+      sizzleGain: null,
+      sizzleFilter: null,
+
+      init() {
+        if (this.ctx) return;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          this.ctx = new AudioCtx();
+
+          // 連續油煎白噪音濾波器
+          const bufferSize = this.ctx.sampleRate * 2;
+          const noiseBuffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+          const data = noiseBuffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            data[i] = Math.random() * 2 - 1;
+          }
+
+          const whiteNoise = this.ctx.createBufferSource();
+          whiteNoise.buffer = noiseBuffer;
+          whiteNoise.loop = true;
+
+          this.sizzleFilter = this.ctx.createBiquadFilter();
+          this.sizzleFilter.type = 'bandpass';
+          this.sizzleFilter.frequency.value = 3200;
+          this.sizzleFilter.Q.value = 1.4;
+
+          this.sizzleGain = this.ctx.createGain();
+          this.sizzleGain.gain.value = 0.0001;
+
+          whiteNoise.connect(this.sizzleFilter);
+          this.sizzleFilter.connect(this.sizzleGain);
+          this.sizzleGain.connect(this.ctx.destination);
+          whiteNoise.start(0);
+        } catch (e) {
+          this.ctx = null;
+        }
+      },
+
+      unlock() {
+        this.init();
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+      },
+
+      updateSizzle(power) {
+        if (!this.ctx || !this.sizzleGain) return;
+        try {
+          const targetGain = this.enabled ? Math.min(0.14, power * 0.12) : 0.0001;
+          this.sizzleGain.gain.setTargetAtTime(Math.max(0.0001, targetGain), this.ctx.currentTime, 0.12);
+          if (this.sizzleFilter) {
+            this.sizzleFilter.frequency.setTargetAtTime(2400 + power * 1800, this.ctx.currentTime, 0.15);
+          }
+        } catch (e) {}
+      },
+
+      playTone(freq, type = 'sine', duration = 0.08, volume = 0.12, endFreq = null) {
+        if (!this.enabled) return;
+        this.unlock();
+        if (!this.ctx) return;
+        try {
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          if (endFreq) {
+            osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), now + duration);
+          }
+          gain.gain.setValueAtTime(volume, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.02);
+        } catch (e) {}
+      },
+
+      playCrack() {
+        this.playTone(1350, 'triangle', 0.045, 0.18, 420);
+        setTimeout(() => this.playTone(980, 'sawtooth', 0.05, 0.14, 280), 35);
+      },
+
+      playScrape() {
+        this.playTone(540, 'sawtooth', 0.11, 0.1, 820);
+      },
+
+      playChop() {
+        this.playTone(320, 'triangle', 0.06, 0.2, 110);
+      },
+
+      playChirp() {
+        this.playTone(1560, 'sine', 0.07, 0.14, 2180);
+        setTimeout(() => this.playTone(1880, 'sine', 0.09, 0.14, 2460), 85);
+      },
+
+      playBell() {
+        this.playTone(1318.5, 'sine', 0.35, 0.16, 1310);
+        setTimeout(() => this.playTone(1760, 'sine', 0.45, 0.14, 1750), 110);
+      }
+    };
+
+    /**
+     * ============================================================================
+     * 3. 食材目錄、模擬器全局狀態與店長「醜綠豆」設定
+     * ============================================================================
+     */
+    const CRUST_CATALOG = {
+      batter: { id: 'batter', name: '古早粉漿', icon: '🥣', actionLabel: '倒粉漿' },
+      yuba: { id: 'yuba', name: '酥脆豆皮', icon: '📜', actionLabel: '鋪豆皮' },
+      crispy: { id: 'crispy', name: '黃金脆皮', icon: '🥐', actionLabel: '放脆皮' }
+    };
+
+    const TOPPING_CATALOG = [
+      { id: 'zucchini', name: '新鮮節瓜', shortName: '節瓜片', icon: '🥒' },
+      { id: 'cheese', name: '切達起司', shortName: '起司片', icon: '🧀' },
+      { id: 'corn', name: '甜玉米粒', shortName: '玉米粒', icon: '🌽' },
+      { id: 'bacon', name: '香煎培根', shortName: '培根片', icon: '🥓' },
+      { id: 'floss', name: '台灣肉鬆', shortName: '香肉鬆', icon: '🥩' },
+      { id: 'basil', name: '九層塔葉', shortName: '九層塔', icon: '🌿' }
+    ];
+
+    const SAUCE_CATALOG = {
+      soy: { id: 'soy', name: '🧄 蒜蓉醬油膏' },
+      chili: { id: 'chili', name: '🌶️ 古早甜辣醬' }
+    };
+
+    const state = {
+      width: 360,
+      height: 440,
+      dpr: 1,
+      isLandscape: false,
+      griddleRect: { x: 6, y: 6, w: 348, h: 220 },
+      counterRect: { x: 6, y: 232, w: 348, h: 150 },
+      cookCenter: { x: 180, y: 116, r: 80 },
+      plateCenter: { x: 120, y: 310, r: 52 },
+      teaCenter: { x: 38, y: 270, r: 16 },
+
+      heatLevel: 0,
+      centerTemp: 28,
+      activeTool: 'oil',
+      crustType: 'batter',
+      toppingIndex: 0,
+      businessMode: true,
+      warmLighting: false,
+      completedOrders: 0,
+
+      currentOrder: {
+        crust: 'batter',
+        topping: 'zucchini',
+        sauce: 'soy'
+      },
+
+      pointer: {
+        active: false,
+        x: -100,
+        y: -100
+      },
+
+      // 煎台料理物理狀態
+      oilPools: [],
+      oilMicroBubbles: [],
+      batterBlobs: [],
+      crustPlaced: false,
+      gelatinization: 0,
+      lacyEdges: [],
+      flakyPockets: [],
+      cookBottom: 0,
+      cookTop: 0,
+      maillardSpots: [],
+      eggs: [],
+      crackingShells: [],
+      shellFragments: [],
+      scallions: [],
+      toppings: [],
+      isFlipped: false,
+      flipAnim: 0,
+      rollProgress: 0,
+      cutLines: [false, false, false, false, false],
+      isPlated: false,
+      sauceRibbons: [],
+      sesames: [],
+      steam: [],
+
+      // 店長「醜綠豆」互動角色狀態
+      bird: {
+        x: 270,
+        y: 320,
+        scale: 0.85,
+        hopY: 0,
+        hopVel: 0,
+        cheerTimer: 0,
+        speech: '啾啾！歡迎光臨醜綠豆早餐舖！先開爐火吧！',
+        speechTimer: 5.5
+      },
+      birdHearts: []
+    };
+
+    function birdSay(text, cheer = false, duration = 4.0) {
+      state.bird.speech = text;
+      state.bird.speechTimer = duration;
+      if (cheer) {
+        state.bird.cheerTimer = 1.6;
+        state.bird.hopVel = -165;
+        for (let i = 0; i < 3; i++) {
+          state.birdHearts.push({
+            x: state.bird.x + (Math.random() - 0.5) * 32,
+            y: state.bird.y - 36 * state.bird.scale,
+            vx: (Math.random() - 0.5) * 18,
+            vy: -24 - Math.random() * 16,
+            alpha: 1
+          });
+        }
+      }
+    }
+
+    function resetGriddleFood(keepOil = false) {
+      if (!keepOil) {
+        state.oilPools = [];
+      }
+      state.oilMicroBubbles = [];
+      state.batterBlobs = [];
+      state.crustPlaced = false;
+      state.gelatinization = 0;
+      state.lacyEdges = [];
+      state.flakyPockets = [];
+      state.cookBottom = 0;
+      state.cookTop = 0;
+      state.maillardSpots = [];
+      state.eggs = [];
+      state.crackingShells = [];
+      state.shellFragments = [];
+      state.scallions = [];
+      state.toppings = [];
+      state.isFlipped = false;
+      state.flipAnim = 0;
+      state.rollProgress = 0;
+      state.cutLines = [false, false, false, false, false];
+      state.isPlated = false;
+      state.sauceRibbons = [];
+      state.sesames = [];
+    }
+
+    function generateNewOrder() {
+      const crusts = ['batter', 'yuba', 'crispy'];
+      const sauces = ['soy', 'chili'];
+      // 提高新鮮節瓜出現權重，讓玩家常體驗新配料
+      const toppingPool = ['zucchini', 'zucchini', 'cheese', 'corn', 'bacon', 'floss', 'basil'];
+      const c = crusts[Math.floor(Math.random() * crusts.length)];
+      const t = toppingPool[Math.floor(Math.random() * toppingPool.length)];
+      const s = sauces[Math.floor(Math.random() * sauces.length)];
+
+      state.currentOrder = { crust: c, topping: t, sauce: s };
+
+      const crustObj = CRUST_CATALOG[c];
+      const topObj = TOPPING_CATALOG.find(item => item.id === t) || TOPPING_CATALOG[0];
+      const sauceObj = SAUCE_CATALOG[s];
+
+      document.getElementById('order-crust-text').textContent = `${crustObj.icon} ${crustObj.name}`;
+      document.getElementById('order-topping-text').textContent = `${topObj.icon} ${topObj.name} ＋ 蔥花`;
+      document.getElementById('order-sauce-text').textContent = sauceObj.name;
+    }
+
+    /**
+     * ============================================================================
+     * 4. 離屏微米級材質貼圖生成器（開鍋黑鑄鐵煎台 ＋ 台灣檜木出餐檯）
+     * ============================================================================
+     */
+    const Textures = {
+      griddleCanvas: null,
+      woodCanvas: null,
+
+      build(gw, gh) {
+        const w = Math.max(120, Math.floor(gw));
+        const h = Math.max(100, Math.floor(gh));
+
+        // 1. 黑鑄鐵煎台材質
+        const gc = document.createElement('canvas');
+        gc.width = w;
+        gc.height = h;
+        const gctx = gc.getContext('2d');
+
+        const baseGrad = gctx.createRadialGradient(w * 0.5, h * 0.48, 12, w * 0.5, h * 0.48, Math.max(w, h) * 0.65);
+        baseGrad.addColorStop(0, '#27272a');
+        baseGrad.addColorStop(0.55, '#18181b');
+        baseGrad.addColorStop(1, '#09090b');
+        gctx.fillStyle = baseGrad;
+        gctx.fillRect(0, 0, w, h);
+
+        // 鑄鐵微米顆粒與煎鏟橫向刮痕
+        gctx.fillStyle = 'rgba(255, 255, 255, 0.025)';
+        for (let i = 0; i < 420; i++) {
+          gctx.fillRect(Math.random() * w, Math.random() * h, 1.5, 1.5);
+        }
+        gctx.strokeStyle = 'rgba(255, 255, 255, 0.032)';
+        gctx.lineWidth = 1;
+        for (let i = 0; i < 28; i++) {
+          const sy = Math.random() * h;
+          gctx.beginPath();
+          gctx.moveTo(w * 0.15 + Math.random() * w * 0.2, sy);
+          gctx.lineTo(w * 0.65 + Math.random() * w * 0.2, sy + (Math.random() - 0.5) * 4);
+          gctx.stroke();
+        }
+
+        // 集油槽凹槽
+        gctx.fillStyle = 'rgba(0, 0, 0, 0.55)';
+        gctx.fillRect(10, 8, w - 20, 7);
+
+        this.griddleCanvas = gc;
+
+        // 2. 台灣檜木出餐檯材質
+        const wc = document.createElement('canvas');
+        wc.width = w;
+        wc.height = Math.max(80, Math.floor(state.counterRect.h));
+        const wctx = wc.getContext('2d');
+
+        const woodGrad = wctx.createLinearGradient(0, 0, 0, wc.height);
+        woodGrad.addColorStop(0, '#92582c');
+        woodGrad.addColorStop(0.5, '#7c4720');
+        woodGrad.addColorStop(1, '#5c3315');
+        wctx.fillStyle = woodGrad;
+        wctx.fillRect(0, 0, wc.width, wc.height);
+
+        wctx.strokeStyle = 'rgba(41, 20, 6, 0.24)';
+        wctx.lineWidth = 1.4;
+        for (let y = 6; y < wc.height; y += 9) {
+          wctx.beginPath();
+          wctx.moveTo(0, y);
+          wctx.bezierCurveTo(wc.width * 0.33, y + 3, wc.width * 0.66, y - 3, wc.width, y + 1);
+          wctx.stroke();
+        }
+
+        this.woodCanvas = wc;
+      }
+    };
+
+    /**
+     * ============================================================================
+     * 4.5 手繪角色渲染：店長「醜綠豆」
+     * ============================================================================
+     */
+    function drawUglyMungBeanBird(context, x, y, scale, opts = {}) {
+      const { pose = 'idle', time = 0, hopY = 0 } = opts;
+      const breath = Math.sin(time * 3.2) * 1.6;
+      const tailWag = Math.sin(time * 5.2) * 0.16;
+      const isBlinking = Math.sin(time * 1.4) > 0.965;
+
+      context.save();
+      context.translate(x, y + hopY);
+      context.scale(scale, scale);
+
+      // 腳底柔和陰影
+      context.fillStyle = 'rgba(28, 25, 23, 0.38)';
+      context.beginPath();
+      safeEllipse(context, 0, 34, 26, 7);
+      context.fill();
+
+      // 細鳥爪
+      context.strokeStyle = '#3f3f37';
+      context.lineWidth = 2.2;
+      context.lineCap = 'round';
+      // 左腳
+      context.beginPath();
+      context.moveTo(-11, 26);
+      context.lineTo(-11, 34);
+      context.moveTo(-16, 35);
+      context.lineTo(-11, 34);
+      context.lineTo(-6, 35);
+      context.stroke();
+      // 右腳（cheer 姿勢單腳抬起）
+      context.beginPath();
+      if (pose === 'cheer') {
+        context.moveTo(11, 24);
+        context.lineTo(18, 28);
+        context.lineTo(22, 25);
+      } else {
+        context.moveTo(11, 26);
+        context.lineTo(11, 34);
+        context.moveTo(6, 35);
+        context.lineTo(11, 34);
+        context.lineTo(16, 35);
+      }
+      context.stroke();
+
+      // 搖擺小尾羽
+      context.save();
+      context.translate(-22, 16);
+      context.rotate(-0.35 + tailWag);
+      context.fillStyle = '#737d60';
+      context.strokeStyle = '#3e4434';
+      context.lineWidth = 2;
+      context.beginPath();
+      safeEllipse(context, -6, 0, 9, 4.5);
+      context.fill();
+      context.stroke();
+      context.restore();
+
+      // 圓滾滾洋梨形橄欖灰綠身體
+      context.fillStyle = '#8c9678';
+      context.strokeStyle = '#3e4434';
+      context.lineWidth = 2.4;
+      context.beginPath();
+      context.moveTo(0, -34 + breath * 0.4);
+      context.bezierCurveTo(22, -34, 33, -6, 31, 14);
+      context.bezierCurveTo(29, 28, 15, 31, 0, 31);
+      context.bezierCurveTo(-15, 31, -29, 28, -31, 14);
+      context.bezierCurveTo(-33, -6, -22, -34, 0, -34 + breath * 0.4);
+      context.closePath();
+      context.fill();
+      context.stroke();
+
+      // 暖奶黃色蓬鬆肚皮
+      context.fillStyle = '#fbf4d8';
+      context.beginPath();
+      safeEllipse(context, 0, 9 + breath * 0.3, 21, 19);
+      context.fill();
+
+      // 左翅膀
+      context.save();
+      context.translate(-27, 2);
+      context.rotate(pose === 'cheer' ? -0.85 : (pose === 'worried' ? -0.5 + Math.sin(time * 22) * 0.25 : 0.25));
+      context.fillStyle = '#828c6e';
+      context.strokeStyle = '#3e4434';
+      context.lineWidth = 2.1;
+      context.beginPath();
+      safeEllipse(context, -5, 4, 6, 12, 0.25);
+      context.fill();
+      context.stroke();
+      context.restore();
+
+      // 右翅膀（歡呼時高舉）
+      context.save();
+      context.translate(27, 2);
+      context.rotate(pose === 'cheer' ? -2.25 : (pose === 'worried' ? 0.5 - Math.sin(time * 22) * 0.25 : -0.25));
+      context.fillStyle = '#828c6e';
+      context.strokeStyle = '#3e4434';
+      context.lineWidth = 2.1;
+      context.beginPath();
+      safeEllipse(context, 5, 4, 6, 12, -0.25);
+      context.fill();
+      context.stroke();
+      context.restore();
+
+      // 招牌大白眼圈（綠繡眼特徵）
+      context.fillStyle = '#ffffff';
+      context.strokeStyle = '#3e4434';
+      context.lineWidth = 1.9;
+      context.beginPath();
+      safeArc(context, -11.5, -12, 10.5);
+      context.fill();
+      context.stroke();
+
+      context.beginPath();
+      safeArc(context, 11.5, -12, 10.5);
+      context.fill();
+      context.stroke();
+
+      // 眼睛神情（死魚眼 / 眨眼 / 圓亮眼）
+      context.fillStyle = '#292524';
+      context.strokeStyle = '#292524';
+      context.lineWidth = 2;
+      if (isBlinking) {
+        context.beginPath();
+        context.moveTo(-16, -12);
+        context.lineTo(-7, -12);
+        context.moveTo(7, -12);
+        context.lineTo(16, -12);
+        context.stroke();
+      } else if (pose === 'idle') {
+        // 招牌微厭世死魚眼
+        context.beginPath();
+        safeArc(context, -11, -11, 2.5);
+        safeArc(context, 11, -11, 2.5);
+        context.fill();
+        context.beginPath();
+        context.moveTo(-16.5, -13.5);
+        context.lineTo(-6.5, -12);
+        context.moveTo(6.5, -12.5);
+        context.lineTo(16.5, -13);
+        context.stroke();
+      } else {
+        // 專注或開心亮晶晶大眼
+        context.beginPath();
+        safeArc(context, -11, -12, 3.4);
+        safeArc(context, 11, -12, 3.4);
+        context.fill();
+        context.fillStyle = '#ffffff';
+        context.beginPath();
+        safeArc(context, -12, -13.2, 1.2);
+        safeArc(context, 10, -13.2, 1.2);
+        context.fill();
+      }
+
+      // 蜜桃腮紅斜線
+      context.strokeStyle = '#f48fb1';
+      context.lineWidth = 1.6;
+      context.beginPath();
+      context.moveTo(-19, -5);
+      context.lineTo(-17, -2.5);
+      context.moveTo(-15.5, -5);
+      context.lineTo(-13.5, -2.5);
+      context.moveTo(14.5, -5);
+      context.lineTo(16.5, -2.5);
+      context.moveTo(18, -5);
+      context.lineTo(20, -2.5);
+      context.stroke();
+
+      // 小三角深灰鳥喙
+      context.fillStyle = '#52525b';
+      context.strokeStyle = '#27272a';
+      context.lineWidth = 1.6;
+      context.beginPath();
+      context.moveTo(0, -13);
+      context.lineTo(4.5, -8);
+      context.lineTo(0, -4.5);
+      context.lineTo(-4.5, -8);
+      context.closePath();
+      context.fill();
+      context.stroke();
+
+      // 頭頂微笑小黃綠豆
+      context.save();
+      context.translate(0, -38 + breath * 0.4);
+      context.rotate(Math.sin(time * 2.5) * 0.08);
+      context.fillStyle = '#fef08a';
+      context.strokeStyle = '#3e4434';
+      context.lineWidth = 1.8;
+      context.beginPath();
+      safeEllipse(context, 0, 0, 7.5, 5.2);
+      context.fill();
+      context.stroke();
+      // 小豆豆微笑臉
+      context.fillStyle = '#3e4434';
+      context.beginPath();
+      safeArc(context, -2.3, -0.6, 0.9);
+      safeArc(context, 2.3, -0.6, 0.9);
+      context.fill();
+      context.beginPath();
+      safeArc(context, 0, 0.4, 1.8, 0.15 * Math.PI, 0.85 * Math.PI);
+      context.stroke();
+      context.restore();
+
+      // 店長名牌小木牌
+      context.fillStyle = '#fffbeb';
+      context.strokeStyle = '#b45309';
+      context.lineWidth = 1.5;
+      context.beginPath();
+      context.roundRect(-29, 37, 58, 16, 6);
+      context.fill();
+      context.stroke();
+
+      context.fillStyle = '#78350f';
+      context.font = '900 10px "Noto Sans TC", sans-serif';
+      context.textAlign = 'center';
+      context.textBaseline = 'middle';
+      context.fillText('店長 醜綠豆', 0, 45.5);
+
+      context.restore();
+    }
+
+    /**
+     * ============================================================================
+     * 5. 手機直式畫布與版面座標自適應計算
+     * ============================================================================
+     */
+    function resizeStage() {
+      const wrapper = document.getElementById('stage-wrapper');
+      if (!wrapper) return;
+      const rect = wrapper.getBoundingClientRect();
+      const w = Math.max(280, Math.floor(rect.width || Math.min(window.innerWidth, 480) || 360));
+      const h = Math.max(220, Math.floor(rect.height || window.innerHeight * 0.56 || 420));
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+
+      state.width = w;
+      state.height = h;
+      state.dpr = dpr;
+      state.isLandscape = false;
+
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const bottomReserve = 50;
+      const usableH = Math.max(180, h - bottomReserve);
+
+      // 手機直式專屬配置：上層 60% 開鍋黑鑄鐵煎台，下層 40% 台灣檜木出餐檯
+      const gh = Math.floor(usableH * 0.6);
+      const ch = usableH - gh - 10;
+      state.griddleRect = { x: 6, y: 6, w: w - 12, h: Math.max(116, gh) };
+      state.counterRect = { x: 6, y: gh + 10, w: w - 12, h: Math.max(84, ch) };
+
+      state.cookCenter = {
+        x: state.griddleRect.x + state.griddleRect.w * 0.5,
+        y: state.griddleRect.y + state.griddleRect.h * 0.5,
+        r: Math.max(46, Math.min(state.griddleRect.w * 0.31, state.griddleRect.h * 0.42))
+      };
+
+      state.plateCenter = {
+        x: state.counterRect.x + state.counterRect.w * 0.35,
+        y: state.counterRect.y + state.counterRect.h * 0.56,
+        r: Math.max(32, Math.min(state.counterRect.w * 0.17, state.counterRect.h * 0.39))
+      };
+
+      state.teaCenter = {
+        x: state.counterRect.x + Math.max(22, state.counterRect.w * 0.09),
+        y: state.counterRect.y + Math.max(22, state.counterRect.h * 0.25),
+        r: Math.max(12, Math.min(18, state.counterRect.h * 0.14))
+      };
+
+      state.bird.x = state.counterRect.x + state.counterRect.w * 0.77;
+      state.bird.y = state.counterRect.y + state.counterRect.h * 0.62;
+      state.bird.scale = Math.max(0.68, Math.min(0.98, state.counterRect.h / 130));
+
+      Textures.build(state.griddleRect.w, state.griddleRect.h);
+    }
+
+    /**
+     * ============================================================================
+     * 6. 料理互動動作（點按與拖曳皆可流暢操作）
+     * ============================================================================
+     */
+    function hasCrustBase() {
+      return state.batterBlobs.length > 0 || state.crustPlaced;
+    }
+
+    function applyToolAt(x, y, isDrag = false) {
+      const c = state.cookCenter;
+      const p = state.plateCenter;
+      const distGriddle = Math.hypot(x - c.x, y - c.y);
+      const distPlate = Math.hypot(x - p.x, y - p.y);
+      const onGriddle = distGriddle <= c.r * 1.35;
+      const onPlate = distPlate <= p.r * 1.25;
+
+      // 點擊醜綠豆店長互動
+      const distBird = Math.hypot(x - state.bird.x, y - state.bird.y);
+      if (!isDrag && distBird <= 48 * state.bird.scale) {
+        SoundEngine.playChirp();
+        triggerHaptic(18);
+        const lines = [
+          '啾啾！今天的粉漿跟節瓜都超級新鮮喔！',
+          '小火慢煎才會出現金黃酥脆的冰花邊緣啾～',
+          '記得看清楚客人的點菜單再出餐喔！',
+          '摸摸頭～店長會陪你一起煎出五星蛋餅！'
+        ];
+        birdSay(lines[Math.floor(Math.random() * lines.length)], true, 3.8);
+        return;
+      }
+
+      const tool = state.activeTool;
+
+      if (tool === 'oil' && onGriddle) {
+        if (state.oilPools.length < 18 && (!isDrag || Math.random() < 0.35)) {
+          state.oilPools.push({
+            x: x + (Math.random() - 0.5) * 14,
+            y: y + (Math.random() - 0.5) * 14,
+            r: 14 + Math.random() * 12,
+            alpha: 0.78,
+            shimmerPhase: Math.random() * Math.PI * 2
+          });
+          SoundEngine.playTone(900, 'sine', 0.05, 0.06, 650);
+          if (state.oilPools.length === 2) {
+            birdSay('油光滋滋作響！接著選「餅皮」下鍋吧！', false);
+          }
+        }
+      } else if (tool === 'base' && onGriddle && !state.isPlated) {
+        if (state.crustType === 'batter') {
+          if (state.batterBlobs.length < 22) {
+            state.batterBlobs.push({
+              x: c.x + (x - c.x) * 0.65 + (Math.random() - 0.5) * 12,
+              y: c.y + (y - c.y) * 0.65 + (Math.random() - 0.5) * 12,
+              r: 14,
+              targetR: 26 + Math.random() * 12
+            });
+            if (state.batterBlobs.length === 1) {
+              triggerHaptic(16);
+              birdSay('畫圓攤開粉漿！受熱會變成半透明 Q 彈質感喔！', false);
+            }
+          }
+        } else if (!state.crustPlaced) {
+          state.crustPlaced = true;
+          triggerHaptic(20);
+          SoundEngine.playTone(420, 'triangle', 0.09, 0.14, 240);
+          if (state.crustType === 'yuba') {
+            birdSay('千層豆皮下鍋！煎到金黃酥脆超香的！', true);
+          } else {
+            birdSay('黃金脆皮下鍋！等表面鼓起千層氣泡就對了！', true);
+          }
+        }
+      } else if (tool === 'egg' && onGriddle && hasCrustBase() && !state.isPlated) {
+        if (!isDrag && state.eggs.length < 2) {
+          const ex = c.x + (Math.random() - 0.5) * 26;
+          const ey = c.y + (Math.random() - 0.5) * 24;
+          state.eggs.push({
+            x: ex,
+            y: ey,
+            whiteR: 16,
+            maxWhiteR: c.r * 0.5,
+            yx: ex + (Math.random() - 0.5) * 8,
+            yy: ey + (Math.random() - 0.5) * 8,
+            swirled: false,
+            ribbons: [],
+            cook: 0
+          });
+          state.crackingShells.push({ x: ex, y: ey - 22, open: 0, alpha: 1 });
+          for (let i = 0; i < 8; i++) {
+            const sa = Math.random() * Math.PI * 2;
+            state.shellFragments.push({
+              x: ex,
+              y: ey - 14,
+              vx: Math.cos(sa) * (35 + Math.random() * 40),
+              vy: -30 - Math.random() * 45,
+              rot: Math.random() * Math.PI,
+              size: 3.2 + Math.random() * 2.2,
+              alpha: 1
+            });
+          }
+          SoundEngine.playCrack();
+          triggerHaptic(22);
+          birdSay('漂亮打蛋！滑動手指把蛋黃劃散會更均勻喔！', false);
+        } else if (isDrag && state.eggs.length > 0) {
+          const egg = state.eggs[state.eggs.length - 1];
+          egg.swirled = true;
+          if (egg.ribbons.length < 28) {
+            egg.ribbons.push({
+              x: Math.max(c.x - c.r * 0.58, Math.min(c.x + c.r * 0.58, x)),
+              y: Math.max(c.y - c.r * 0.52, Math.min(c.y + c.r * 0.52, y))
+            });
+          }
+        }
+      } else if (tool === 'scallion' && onGriddle && hasCrustBase() && !state.isPlated) {
+        if (state.scallions.length < 45 && (!isDrag || Math.random() < 0.45)) {
+          state.scallions.push({
+            x: c.x + (x - c.x) * 0.72 + (Math.random() - 0.5) * 20,
+            y: c.y + (y - c.y) * 0.72 + (Math.random() - 0.5) * 20,
+            rot: Math.random() * Math.PI,
+            r: 3.2 + Math.random() * 1.8
+          });
+        }
+      } else if (tool === 'topping' && onGriddle && hasCrustBase() && !state.isPlated) {
+        const curTop = TOPPING_CATALOG[state.toppingIndex];
+        if (state.toppings.length < 24 && (!isDrag || Math.random() < 0.35)) {
+          state.toppings.push({
+            type: curTop.id,
+            x: c.x + (x - c.x) * 0.68 + (Math.random() - 0.5) * 22,
+            y: c.y + (y - c.y) * 0.68 + (Math.random() - 0.5) * 22,
+            rot: Math.random() * Math.PI,
+            sear: 0
+          });
+          if (state.toppings.length === 1 && curTop.id === 'zucchini') {
+            birdSay('翠綠新鮮節瓜切片下鍋！煎出炙燒焦糖紋最鮮甜！', true);
+          }
+        }
+      } else if (tool === 'spatula') {
+        if (!isDrag && onGriddle && hasCrustBase() && !state.isPlated) {
+          if (!state.isFlipped) {
+            state.isFlipped = true;
+            state.flipAnim = 1;
+            SoundEngine.playScrape();
+            triggerHaptic(24);
+            birdSay('帥氣翻面！再煎一下就能用煎鏟捲起來囉！', true);
+          } else if (state.rollProgress < 1) {
+            state.rollProgress = 1;
+            SoundEngine.playScrape();
+            triggerHaptic(24);
+            birdSay('捲成飽滿蛋餅捲了！快拿「切餅刀」切塊吧！', true);
+          } else if (state.rollProgress >= 1) {
+            state.isPlated = true;
+            SoundEngine.playTone(620, 'sine', 0.12, 0.14, 880);
+            triggerHaptic(20);
+            birdSay('盛裝進復古雙線白瓷盤！淋上醬油膏與白芝麻吧！', true);
+          }
+        } else if (!isDrag && onPlate && state.rollProgress >= 1 && !state.isPlated) {
+          state.isPlated = true;
+          SoundEngine.playTone(620, 'sine', 0.12, 0.14, 880);
+          triggerHaptic(20);
+        }
+      } else if (tool === 'knife' && !isDrag && hasCrustBase()) {
+        if (state.rollProgress < 1) {
+          state.rollProgress = 1;
+        }
+        const nextIdx = state.cutLines.findIndex(v => !v);
+        if (nextIdx !== -1) {
+          state.cutLines[nextIdx] = true;
+          SoundEngine.playChop();
+          triggerHaptic(18);
+          if (nextIdx === 4 && !state.isPlated) {
+            setTimeout(() => {
+              state.isPlated = true;
+              birdSay('切好 5 塊裝盤完成！淋醬後就能按「出餐給客人」囉！', true);
+            }, 220);
+          }
+        } else if (!state.isPlated) {
+          state.isPlated = true;
+        }
+      } else if ((tool === 'soy' || tool === 'chili') && state.isPlated && (onPlate || onGriddle)) {
+        if (state.sauceRibbons.length < 32) {
+          state.sauceRibbons.push({
+            type: tool,
+            x: p.x + (Math.random() - 0.5) * p.r * 1.1,
+            y: p.y + (Math.random() - 0.5) * p.r * 0.55,
+            r: 4.5 + Math.random() * 2.5
+          });
+          SoundEngine.playTone(480, 'sine', 0.05, 0.07, 360);
+        }
+      } else if (tool === 'sesame' && state.isPlated && (onPlate || onGriddle)) {
+        for (let i = 0; i < 4; i++) {
+          if (state.sesames.length < 40) {
+            state.sesames.push({
+              x: p.x + (Math.random() - 0.5) * p.r * 1.15,
+              y: p.y + (Math.random() - 0.5) * p.r * 0.55,
+              rot: Math.random() * Math.PI
+            });
+          }
+        }
+      } else if (tool === 'scraper' && !isDrag && onGriddle) {
+        resetGriddleFood(true);
+        SoundEngine.playScrape();
+        triggerHaptic(18);
+        birdSay('煎台刮得亮晶晶！準備重新大展身手吧！', false);
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 7. 物理熱傳導與步驟提示更新
+     * ============================================================================
+     */
+    function updateSimulation(dt) {
+      const targetTemp = [28, 128, 178, 228][state.heatLevel] || 28;
+      state.centerTemp += (targetTemp - state.centerTemp) * dt * 1.15;
+      const tempEl = document.getElementById('temp-readout');
+      if (tempEl) tempEl.textContent = `${Math.round(state.centerTemp)}°C`;
+
+      const activeBase = hasCrustBase();
+      const sizzlePower = (state.heatLevel > 0 && (state.oilPools.length > 0 || activeBase))
+        ? (state.heatLevel / 3) * Math.max(0, (state.centerTemp - 75) / 140)
+        : 0;
+      SoundEngine.updateSizzle(sizzlePower);
+
+      // 醜綠豆跳躍物理
+      if (state.bird.hopY < 0 || state.bird.hopVel !== 0) {
+        state.bird.hopY += state.bird.hopVel * dt;
+        state.bird.hopVel += 520 * dt;
+        if (state.bird.hopY >= 0) {
+          state.bird.hopY = 0;
+          state.bird.hopVel = 0;
+        }
+      }
+      if (state.bird.cheerTimer > 0) state.bird.cheerTimer -= dt;
+      if (state.bird.speechTimer > 0) state.bird.speechTimer -= dt;
+
+      // 粉漿擴散與受熱糊化物理
+      const heatRate = Math.max(0, (state.centerTemp - 85) / 110) * 0.062;
+      if (activeBase && state.rollProgress < 1 && !state.isPlated) {
+        state.batterBlobs.forEach(b => {
+          b.r += (b.targetR - b.r) * dt * 3.2;
+        });
+
+        if (state.crustType === 'batter') {
+          state.gelatinization = Math.min(1, state.gelatinization + heatRate * 1.45 * dt);
+          if (state.gelatinization > 0.35 && state.lacyEdges.length < 28 && Math.random() < 0.35) {
+            const ang = Math.random() * Math.PI * 2;
+            state.lacyEdges.push({
+              ang,
+              dist: state.cookCenter.r * (0.86 + Math.random() * 0.14),
+              size: 4 + Math.random() * 5
+            });
+          }
+        } else if (state.crustType === 'crispy') {
+          if (state.centerTemp > 110 && state.flakyPockets.length < 18 && Math.random() < 0.25) {
+            const a = Math.random() * Math.PI * 2;
+            const d = Math.random() * state.cookCenter.r * 0.65;
+            state.flakyPockets.push({
+              x: state.cookCenter.x + Math.cos(a) * d,
+              y: state.cookCenter.y + Math.sin(a) * d * 0.86,
+              r: 4 + Math.random() * 6
+            });
+          }
+        }
+
+        if (!state.isFlipped) {
+          state.cookBottom = Math.min(1.2, state.cookBottom + heatRate * dt);
+        } else {
+          state.cookTop = Math.min(1.2, state.cookTop + heatRate * dt);
+        }
+
+        // 梅納反應金黃焦斑
+        const curCook = !state.isFlipped ? state.cookBottom : state.cookTop;
+        if (curCook > 0.25 && state.maillardSpots.length < 34 && Math.random() < 0.28) {
+          const a = Math.random() * Math.PI * 2;
+          const d = Math.random() * state.cookCenter.r * 0.72;
+          state.maillardSpots.push({
+            x: state.cookCenter.x + Math.cos(a) * d,
+            y: state.cookCenter.y + Math.sin(a) * d * 0.86,
+            r: 5 + Math.random() * 9,
+            side: state.isFlipped ? 'top' : 'bottom'
+          });
+        }
+
+        // 高溫油花微氣泡
+        if (state.heatLevel > 0 && Math.random() < 0.45 && state.oilMicroBubbles.length < 40) {
+          const ang = Math.random() * Math.PI * 2;
+          const dist = state.cookCenter.r * (0.76 + Math.random() * 0.24);
+          state.oilMicroBubbles.push({
+            x: state.cookCenter.x + Math.cos(ang) * dist,
+            y: state.cookCenter.y + Math.sin(ang) * dist * 0.88,
+            r: 1.0,
+            maxR: 2.4 + Math.random() * 2.2,
+            alpha: 0.85
+          });
+        }
+
+        if ((state.cookBottom > 0.92 || state.cookTop > 0.92) && state.bird.speechTimer <= 0) {
+          birdSay('啾啾！快要烤焦啦！趕快翻面或調小火！', false, 3.2);
+        }
+      }
+
+      // 雞蛋與節瓜受熱熟化
+      state.eggs.forEach(egg => {
+        egg.whiteR += (egg.maxWhiteR - egg.whiteR) * dt * 2.4;
+        egg.cook = Math.min(1, egg.cook + heatRate * 1.3 * dt);
+      });
+      state.toppings.forEach(t => {
+        t.sear = Math.min(1, t.sear + heatRate * 1.25 * dt);
+      });
+
+      // 熱氣蒸氣粒子
+      if (state.centerTemp > 95 && Math.random() < 0.22 && state.steam.length < 24) {
+        state.steam.push({
+          x: state.cookCenter.x + (Math.random() - 0.5) * state.cookCenter.r * 1.2,
+          y: state.cookCenter.y + (Math.random() - 0.5) * state.cookCenter.r * 0.8,
+          vx: (Math.random() - 0.5) * 10,
+          vy: -16 - Math.random() * 14,
+          r: 6 + Math.random() * 6,
+          alpha: 0.28
+        });
+      }
+
+      for (let i = state.steam.length - 1; i >= 0; i--) {
+        const s = state.steam[i];
+        s.x += s.vx * dt;
+        s.y += s.vy * dt;
+        s.r += 11 * dt;
+        s.alpha -= 0.14 * dt;
+        if (s.alpha <= 0) state.steam.splice(i, 1);
+      }
+      for (let i = state.oilMicroBubbles.length - 1; i >= 0; i--) {
+        const ob = state.oilMicroBubbles[i];
+        ob.r += (ob.maxR - ob.r) * dt * 5;
+        ob.alpha -= dt * 1.7;
+        if (ob.alpha <= 0) state.oilMicroBubbles.splice(i, 1);
+      }
+      for (let i = state.crackingShells.length - 1; i >= 0; i--) {
+        const cs = state.crackingShells[i];
+        cs.open = Math.min(1, cs.open + dt * 3.8);
+        cs.y -= 10 * dt;
+        cs.alpha -= dt * 1.5;
+        if (cs.alpha <= 0) state.crackingShells.splice(i, 1);
+      }
+      for (let i = state.shellFragments.length - 1; i >= 0; i--) {
+        const sf = state.shellFragments[i];
+        sf.x += sf.vx * dt;
+        sf.y += sf.vy * dt;
+        sf.vy += 120 * dt;
+        sf.rot += 5 * dt;
+        sf.alpha -= 1.4 * dt;
+        if (sf.alpha <= 0) state.shellFragments.splice(i, 1);
+      }
+      for (let i = state.birdHearts.length - 1; i >= 0; i--) {
+        const bh = state.birdHearts[i];
+        bh.x += bh.vx * dt;
+        bh.y += bh.vy * dt;
+        bh.alpha -= dt * 0.85;
+        if (bh.alpha <= 0) state.birdHearts.splice(i, 1);
+      }
+
+      updateStepBanner();
+    }
+
+    function updateStepBanner() {
+      const banner = document.getElementById('step-guide-banner');
+      if (!banner) return;
+      if (state.heatLevel === 0 && !hasCrustBase()) {
+        banner.textContent = '步驟 1：點下方「小火 / 中火」預熱黑鑄鐵煎台';
+      } else if (state.oilPools.length === 0 && !hasCrustBase()) {
+        banner.textContent = '步驟 2：選「沙拉油」點擊煎台潤鍋';
+      } else if (!hasCrustBase()) {
+        banner.textContent = `步驟 3：選擇餅皮並點擊「${CRUST_CATALOG[state.crustType].actionLabel}」下鍋`;
+      } else if (state.eggs.length === 0) {
+        banner.textContent = '步驟 4：選「紅殼蛋」點擊餅皮打蛋並劃散';
+      } else if (state.toppings.length === 0 && state.scallions.length === 0) {
+        banner.textContent = '步驟 5：撒上「新鮮節瓜」與「三星蔥」';
+      } else if (!state.isFlipped && state.rollProgress < 1) {
+        banner.textContent = '步驟 6：選「煎鏟翻捲」點擊煎台帥氣翻面';
+      } else if (state.rollProgress < 1) {
+        banner.textContent = '步驟 7：再用「煎鏟翻捲」捲起蛋餅';
+      } else if (!state.isPlated) {
+        banner.textContent = '步驟 8：用「切餅刀」分切 5 塊並盛盤';
+      } else {
+        banner.textContent = '完成裝盤！淋上「醬油膏 / 甜辣醬」即可出餐';
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 8. 主渲染管線（煎台、出餐木檯、白瓷盤、冰紅茶、蛋餅與醜綠豆店長）
+     * ============================================================================
+     */
+    function render(time) {
+      ctx.clearRect(0, 0, state.width, state.height);
+
+      // 1. 黑鑄鐵煎台與不鏽鋼包邊
+      const gr = state.griddleRect;
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(gr.x, gr.y, gr.w, gr.h, 14);
+      ctx.clip();
+      if (Textures.griddleCanvas) {
+        ctx.drawImage(Textures.griddleCanvas, gr.x, gr.y, gr.w, gr.h);
+      } else {
+        ctx.fillStyle = '#18181b';
+        ctx.fillRect(gr.x, gr.y, gr.w, gr.h);
+      }
+
+      if (state.heatLevel > 0) {
+        const pulse = 0.85 + Math.sin(time * 7) * 0.15;
+        const c = state.cookCenter;
+        const heatGrad = safeRadialGradient(ctx, c.x, c.y, 10, c.x, c.y, c.r * 1.25);
+        const alpha = 0.08 * state.heatLevel * pulse;
+        heatGrad.addColorStop(0, `rgba(251, 146, 60, ${alpha})`);
+        heatGrad.addColorStop(0.65, `rgba(234, 88, 12, ${alpha * 0.45})`);
+        heatGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = heatGrad;
+        ctx.fillRect(gr.x, gr.y, gr.w, gr.h);
+      }
+      ctx.restore();
+
+      ctx.strokeStyle = '#71717a';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.roundRect(gr.x, gr.y, gr.w, gr.h, 14);
+      ctx.stroke();
+
+      // 2. 台灣檜木出餐檯
+      const cr = state.counterRect;
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(cr.x, cr.y, cr.w, cr.h, 14);
+      ctx.clip();
+      if (Textures.woodCanvas) {
+        ctx.drawImage(Textures.woodCanvas, cr.x, cr.y, cr.w, cr.h);
+      } else {
+        ctx.fillStyle = '#7c4a27';
+        ctx.fillRect(cr.x, cr.y, cr.w, cr.h);
+      }
+      ctx.restore();
+
+      ctx.strokeStyle = '#a16207';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(cr.x, cr.y, cr.w, cr.h, 14);
+      ctx.stroke();
+
+      // 3. 古早味冰紅茶與紅藍雙線白瓷盤
+      renderIcedBlackTea();
+      renderVintagePlate();
+
+      // 4. 油膜、熟度進度光環與蛋餅主體
+      renderOilAndSplatters(time);
+      renderGriddleSweetSpotRing();
+
+      if (!state.isPlated && state.rollProgress < 1) {
+        renderFlatPancake();
+      } else if (state.rollProgress >= 1 && !state.isPlated) {
+        renderRolledPancakeOnGriddle();
+      } else if (state.isPlated) {
+        renderPlatedSlicesAndSauces();
+      }
+
+      renderShellFragments();
+      renderSteamAndGuides(time);
+
+      // 5. 手繪店長「醜綠豆」與高可讀性對話氣泡
+      renderUglyMungBeanManager(time);
+      renderBirdHearts();
+
+      // 6. 2.5D 懸浮廚具
+      renderHovering25DTool();
+
+      // 7. 晨光 / 深夜暖黃燈光影濾鏡
+      if (state.warmLighting) {
+        ctx.save();
+        ctx.fillStyle = 'rgba(245, 158, 11, 0.12)';
+        ctx.fillRect(0, 0, state.width, state.height);
+        ctx.restore();
+      }
+    }
+
+    function renderIcedBlackTea() {
+      const tc = state.teaCenter;
+      const tr = Math.max(10, tc.r);
+      ctx.save();
+      ctx.fillStyle = 'rgba(0,0,0,0.45)';
+      ctx.beginPath();
+      safeArc(ctx, tc.x + 2.5, tc.y + 3.5, tr);
+      ctx.fill();
+
+      const teaGrad = safeRadialGradient(ctx, tc.x - 4, tc.y - 4, 2, tc.x, tc.y, tr);
+      teaGrad.addColorStop(0, '#d97706');
+      teaGrad.addColorStop(0.55, '#78350f');
+      teaGrad.addColorStop(1, '#3b1504');
+      ctx.fillStyle = teaGrad;
+      ctx.beginPath();
+      safeArc(ctx, tc.x, tc.y, Math.max(6, tr - 2));
+      ctx.fill();
+
+      ctx.fillStyle = 'rgba(255,255,255,0.34)';
+      ctx.beginPath();
+      ctx.roundRect(tc.x - 6, tc.y - 6, 6, 6, 1.5);
+      ctx.roundRect(tc.x + 1, tc.y - 3, 5, 5, 1.5);
+      ctx.fill();
+
+      ctx.strokeStyle = 'rgba(255,255,255,0.78)';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      safeArc(ctx, tc.x, tc.y, Math.max(6, tr - 1.5));
+      ctx.stroke();
+
+      ctx.strokeStyle = '#ef4444';
+      ctx.lineWidth = 3;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(tc.x + 2, tc.y + 2);
+      ctx.lineTo(tc.x + 11, tc.y - 13);
+      ctx.stroke();
+      ctx.strokeStyle = '#ffffff';
+      ctx.setLineDash([2.5, 2.5]);
+      ctx.beginPath();
+      ctx.moveTo(tc.x + 2, tc.y + 2);
+      ctx.lineTo(tc.x + 11, tc.y - 13);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+    }
+
+    function renderVintagePlate() {
+      const p = state.plateCenter;
+      const rx = Math.max(28, p.r * 1.18);
+      const ry = Math.max(20, p.r * 0.78);
+
+      ctx.save();
+      ctx.fillStyle = 'rgba(0,0,0,0.42)';
+      ctx.beginPath();
+      safeEllipse(ctx, p.x + 3, p.y + 5, rx, ry);
+      ctx.fill();
+
+      const plateGrad = safeRadialGradient(ctx, p.x - rx * 0.25, p.y - ry * 0.25, 4, p.x, p.y, rx);
+      plateGrad.addColorStop(0, '#ffffff');
+      plateGrad.addColorStop(0.78, '#f5f5f4');
+      plateGrad.addColorStop(1, '#d6d3d1');
+      ctx.fillStyle = plateGrad;
+      ctx.beginPath();
+      safeEllipse(ctx, p.x, p.y, rx, ry);
+      ctx.fill();
+
+      ctx.strokeStyle = '#dc2626';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      safeEllipse(ctx, p.x, p.y, rx * 0.88, ry * 0.86);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#2563eb';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      safeEllipse(ctx, p.x, p.y, rx * 0.81, ry * 0.78);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function renderGriddleSweetSpotRing() {
+      if (!hasCrustBase() || state.isPlated || state.rollProgress >= 1) return;
+      const c = state.cookCenter;
+      const activeCook = !state.isFlipped ? state.cookBottom : state.cookTop;
+      const progress = Math.min(1, activeCook / 0.85);
+      const r = Math.max(28, c.r * 1.06);
+
+      ctx.save();
+      ctx.lineWidth = 3.2;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+      ctx.beginPath();
+      safeArc(ctx, c.x, c.y, r, -Math.PI * 0.82, -Math.PI * 0.18);
+      ctx.stroke();
+
+      let arcColor = 'rgba(253, 224, 71, 0.75)';
+      if (activeCook >= 0.35 && activeCook <= 0.8) arcColor = 'rgba(74, 222, 128, 0.9)';
+      else if (activeCook > 0.8) arcColor = 'rgba(248, 113, 113, 0.95)';
+
+      ctx.strokeStyle = arcColor;
+      ctx.beginPath();
+      safeArc(ctx, c.x, c.y, r, -Math.PI * 0.82, -Math.PI * 0.82 + (Math.PI * 0.64) * progress);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function renderOilAndSplatters(time) {
+      ctx.save();
+      state.oilPools.forEach(o => {
+        const shimmer = 0.92 + Math.sin(time + o.shimmerPhase) * 0.08;
+        const rOuter = Math.max(2, o.r * shimmer);
+        const g = safeRadialGradient(ctx, o.x, o.y, 1, o.x, o.y, rOuter);
+        g.addColorStop(0, `rgba(254, 240, 138, ${o.alpha * 0.42})`);
+        g.addColorStop(0.78, `rgba(253, 224, 71, ${o.alpha * 0.22})`);
+        g.addColorStop(0.94, `rgba(255, 255, 255, ${o.alpha * 0.6})`);
+        g.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        safeArc(ctx, o.x, o.y, rOuter);
+        ctx.fill();
+      });
+
+      state.oilMicroBubbles.forEach(ob => {
+        ctx.strokeStyle = `rgba(254, 249, 195, ${Math.max(0, ob.alpha)})`;
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        safeArc(ctx, ob.x, ob.y, Math.max(0.8, ob.r));
+        ctx.stroke();
+      });
+      ctx.restore();
+    }
+
+    function renderFlatPancake() {
+      if (!hasCrustBase()) return;
+      const c = state.cookCenter;
+      const curCook = !state.isFlipped ? state.cookBottom : state.cookTop;
+
+      ctx.save();
+      if (state.crustType === 'batter') {
+        const gel = state.gelatinization;
+        const alpha = 0.94 - gel * 0.34;
+        ctx.fillStyle = `rgba(248, 243, 228, ${alpha})`;
+        state.batterBlobs.forEach(b => {
+          ctx.beginPath();
+          safeEllipse(ctx, b.x, b.y, b.r * 1.15, b.r * 0.92);
+          ctx.fill();
+        });
+
+        state.lacyEdges.forEach(le => {
+          const lx = c.x + Math.cos(le.ang) * le.dist;
+          const ly = c.y + Math.sin(le.ang) * le.dist * 0.86;
+          ctx.fillStyle = 'rgba(234, 179, 8, 0.58)';
+          ctx.beginPath();
+          safeArc(ctx, lx, ly, le.size);
+          ctx.fill();
+        });
+      } else if (state.crustType === 'yuba') {
+        const rx = c.r * 0.92;
+        const ry = c.r * 0.82;
+        const yubaGrad = ctx.createLinearGradient(c.x - rx, c.y - ry, c.x + rx, c.y + ry);
+        yubaGrad.addColorStop(0, curCook > 0.35 ? '#f59e0b' : '#fde68a');
+        yubaGrad.addColorStop(0.5, curCook > 0.35 ? '#d97706' : '#fcd34d');
+        yubaGrad.addColorStop(1, curCook > 0.35 ? '#b45309' : '#f59e0b');
+        ctx.fillStyle = yubaGrad;
+        ctx.beginPath();
+        ctx.roundRect(c.x - rx, c.y - ry, rx * 2, ry * 2, 18);
+        ctx.fill();
+
+        ctx.strokeStyle = 'rgba(120, 53, 15, 0.35)';
+        ctx.lineWidth = 1.6;
+        for (let ox = -rx * 0.72; ox <= rx * 0.72; ox += 14) {
+          ctx.beginPath();
+          ctx.moveTo(c.x + ox, c.y - ry * 0.85);
+          ctx.quadraticCurveTo(c.x + ox + 4, c.y, c.x + ox - 3, c.y + ry * 0.85);
+          ctx.stroke();
+        }
+      } else if (state.crustType === 'crispy') {
+        const rx = c.r * 0.94;
+        const ry = c.r * 0.84;
+        const cg = safeRadialGradient(ctx, c.x, c.y, 6, c.x, c.y, rx);
+        cg.addColorStop(0, '#fef3c7');
+        cg.addColorStop(0.7, curCook > 0.35 ? '#f59e0b' : '#fde68a');
+        cg.addColorStop(1, '#d97706');
+        ctx.fillStyle = cg;
+        ctx.beginPath();
+        safeEllipse(ctx, c.x, c.y, rx, ry);
+        ctx.fill();
+
+        ctx.strokeStyle = 'rgba(180, 83, 9, 0.32)';
+        ctx.lineWidth = 2;
+        for (let sr = 16; sr < rx * 0.85; sr += 15) {
+          ctx.beginPath();
+          safeEllipse(ctx, c.x, c.y, sr, sr * 0.86);
+          ctx.stroke();
+        }
+
+        state.flakyPockets.forEach(fp => {
+          ctx.fillStyle = 'rgba(255, 251, 235, 0.75)';
+          ctx.strokeStyle = 'rgba(180, 83, 9, 0.45)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          safeArc(ctx, fp.x, fp.y, fp.r);
+          ctx.fill();
+          ctx.stroke();
+        });
+      }
+
+      const spotAlpha = state.isFlipped ? 0.58 : 0.22;
+      state.maillardSpots.forEach(ms => {
+        ctx.fillStyle = curCook > 0.95
+          ? `rgba(69, 26, 3, ${spotAlpha + 0.2})`
+          : `rgba(180, 83, 9, ${spotAlpha})`;
+        ctx.beginPath();
+        safeEllipse(ctx, ms.x, ms.y, ms.r, ms.r * 0.75);
+        ctx.fill();
+      });
+
+      state.eggs.forEach(egg => {
+        const wAlpha = Math.min(0.95, 0.42 + egg.cook * 0.55);
+        ctx.fillStyle = `rgba(255, 253, 244, ${wAlpha})`;
+        ctx.beginPath();
+        safeEllipse(ctx, egg.x, egg.y, egg.whiteR * 1.15, egg.whiteR * 0.92);
+        ctx.fill();
+
+        if (!egg.swirled) {
+          const yg = safeRadialGradient(ctx, egg.yx - 3, egg.yy - 3, 2, egg.yx, egg.yy, 15);
+          yg.addColorStop(0, '#fde047');
+          yg.addColorStop(0.65, '#f97316');
+          yg.addColorStop(1, '#ea580c');
+          ctx.fillStyle = yg;
+          ctx.beginPath();
+          safeArc(ctx, egg.yx, egg.yy, 14.5);
+          ctx.fill();
+
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
+          ctx.beginPath();
+          safeArc(ctx, egg.yx - 4.5, egg.yy - 4.5, 3.2);
+          ctx.fill();
+        } else {
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.lineWidth = 12;
+          ctx.strokeStyle = egg.cook > 0.55 ? 'rgba(250, 204, 21, 0.92)' : 'rgba(249, 115, 22, 0.88)';
+          ctx.beginPath();
+          ctx.moveTo(egg.yx, egg.yy);
+          egg.ribbons.forEach(pt => ctx.lineTo(pt.x, pt.y));
+          ctx.stroke();
+        }
+      });
+
+      state.toppings.forEach(t => {
+        ctx.save();
+        ctx.translate(t.x, t.y);
+        ctx.rotate(t.rot);
+        if (t.type === 'zucchini') {
+          ctx.fillStyle = '#15803d';
+          ctx.beginPath();
+          safeArc(ctx, 0, 0, 11);
+          ctx.fill();
+          ctx.fillStyle = '#ecfccb';
+          ctx.beginPath();
+          safeArc(ctx, 0, 0, 8.6);
+          ctx.fill();
+          if (t.sear > 0.2) {
+            ctx.strokeStyle = `rgba(146, 64, 14, ${Math.min(0.75, t.sear * 0.85)})`;
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.moveTo(-6, -2);
+            ctx.lineTo(6, -2);
+            ctx.moveTo(-5, 3);
+            ctx.lineTo(5, 3);
+            ctx.stroke();
+          }
+        } else if (t.type === 'cheese') {
+          ctx.fillStyle = 'rgba(251, 191, 36, 0.92)';
+          ctx.fillRect(-9, -3, 18, 6);
+        } else if (t.type === 'corn') {
+          ctx.fillStyle = '#facc15';
+          ctx.beginPath();
+          safeEllipse(ctx, 0, 0, 4.5, 3.5);
+          ctx.fill();
+        } else if (t.type === 'bacon') {
+          ctx.fillStyle = '#b91c1c';
+          ctx.fillRect(-11, -4, 22, 8);
+          ctx.fillStyle = '#fecaca';
+          ctx.fillRect(-11, -1, 22, 2.2);
+        } else if (t.type === 'floss') {
+          ctx.strokeStyle = '#b45309';
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.moveTo(-7, -3);
+          ctx.lineTo(6, 4);
+          ctx.moveTo(-4, 5);
+          ctx.lineTo(7, -4);
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = '#166534';
+          ctx.beginPath();
+          safeEllipse(ctx, 0, 0, 8, 4.5);
+          ctx.fill();
+        }
+        ctx.restore();
+      });
+
+      state.scallions.forEach(sc => {
+        ctx.save();
+        ctx.translate(sc.x, sc.y);
+        ctx.rotate(sc.rot);
+        ctx.fillStyle = '#16a34a';
+        ctx.beginPath();
+        safeArc(ctx, 0, 0, sc.r);
+        ctx.fill();
+        ctx.fillStyle = '#dcfce7';
+        ctx.beginPath();
+        safeArc(ctx, 0, 0, sc.r * 0.48);
+        ctx.fill();
+        ctx.restore();
+      });
+
+      ctx.restore();
+    }
+
+    function renderRolledPancakeOnGriddle() {
+      const c = state.cookCenter;
+      const rollW = Math.max(96, c.r * 1.65);
+      const rollH = Math.max(30, c.r * 0.44);
+      const x0 = c.x - rollW * 0.5;
+      const y0 = c.y - rollH * 0.5;
+
+      ctx.save();
+      const grad = ctx.createLinearGradient(0, y0, 0, y0 + rollH);
+      grad.addColorStop(0, '#fef08a');
+      grad.addColorStop(0.5, '#f59e0b');
+      grad.addColorStop(1, '#b45309');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.roundRect(x0, y0, rollW, rollH, 14);
+      ctx.fill();
+
+      const pieceW = rollW / 5;
+      ctx.strokeStyle = '#451a03';
+      ctx.lineWidth = 2.2;
+      for (let i = 1; i < 5; i++) {
+        if (state.cutLines[i - 1]) {
+          ctx.beginPath();
+          ctx.moveTo(x0 + pieceW * i, y0 - 2);
+          ctx.lineTo(x0 + pieceW * i, y0 + rollH + 2);
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
+
+    function renderPlatedSlicesAndSauces() {
+      const p = state.plateCenter;
+      const totalW = Math.max(76, p.r * 1.58);
+      const pieceW = totalW / 5;
+      const pieceH = Math.max(24, p.r * 0.56);
+      const startX = p.x - totalW * 0.5;
+      const startY = p.y - pieceH * 0.52;
+      const hasZucchini = state.toppings.some(t => t.type === 'zucchini');
+
+      ctx.save();
+      for (let i = 0; i < 5; i++) {
+        const px = startX + i * pieceW + (i - 2) * 1.8;
+        const py = startY + Math.sin(i * 1.1) * 1.5;
+
+        const sg = ctx.createLinearGradient(px, py, px, py + pieceH);
+        sg.addColorStop(0, state.crustType === 'yuba' ? '#fde68a' : '#fef9c3');
+        sg.addColorStop(0.55, '#f59e0b');
+        sg.addColorStop(1, '#b45309');
+        ctx.fillStyle = sg;
+        ctx.beginPath();
+        ctx.roundRect(px, py, Math.max(8, pieceW - 1.5), pieceH, 6);
+        ctx.fill();
+
+        ctx.fillStyle = '#fefce8';
+        ctx.beginPath();
+        safeEllipse(ctx, px + pieceW * 0.5, py + pieceH * 0.8, pieceW * 0.36, 6.5);
+        ctx.fill();
+
+        ctx.strokeStyle = '#eab308';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        safeArc(ctx, px + pieceW * 0.5, py + pieceH * 0.8, Math.max(3, pieceW * 0.2), 0, Math.PI * 1.8);
+        ctx.stroke();
+
+        if (hasZucchini) {
+          ctx.fillStyle = '#15803d';
+          ctx.beginPath();
+          safeArc(ctx, px + pieceW * 0.5, py + pieceH * 0.8, 3.2);
+          ctx.fill();
+        } else if (state.scallions.length > 0) {
+          ctx.fillStyle = '#16a34a';
+          ctx.beginPath();
+          safeArc(ctx, px + pieceW * 0.5, py + pieceH * 0.8, 2.4);
+          ctx.fill();
+        }
+      }
+
+      state.sauceRibbons.forEach(sr => {
+        ctx.fillStyle = sr.type === 'soy' ? 'rgba(41, 21, 9, 0.9)' : 'rgba(220, 38, 38, 0.88)';
+        ctx.beginPath();
+        safeEllipse(ctx, sr.x, sr.y, sr.r * 1.5, sr.r * 0.72, 0.25);
+        ctx.fill();
+
+        if (sr.type === 'soy') {
+          ctx.fillStyle = '#fef3c7';
+          ctx.beginPath();
+          safeArc(ctx, sr.x - 1.5, sr.y - 0.5, 1.1);
+          ctx.fill();
+        }
+      });
+
+      ctx.fillStyle = '#fef9c3';
+      state.sesames.forEach(sm => {
+        ctx.save();
+        ctx.translate(sm.x, sm.y);
+        ctx.rotate(sm.rot);
+        ctx.beginPath();
+        safeEllipse(ctx, 0, 0, 2.2, 1.2);
+        ctx.fill();
+        ctx.restore();
+      });
+
+      ctx.restore();
+    }
+
+    function renderShellFragments() {
+      state.crackingShells.forEach(cs => {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, cs.alpha);
+        const spread = cs.open * 15;
+        const tilt = cs.open * 0.5;
+
+        ctx.save();
+        ctx.translate(cs.x - spread, cs.y);
+        ctx.rotate(-tilt);
+        ctx.fillStyle = '#ea580c';
+        ctx.beginPath();
+        safeArc(ctx, 0, 0, 11, Math.PI * 0.5, Math.PI * 1.5);
+        ctx.fill();
+        ctx.restore();
+
+        ctx.save();
+        ctx.translate(cs.x + spread, cs.y);
+        ctx.rotate(tilt);
+        ctx.fillStyle = '#fb923c';
+        ctx.beginPath();
+        safeArc(ctx, 0, 0, 11, -Math.PI * 0.5, Math.PI * 0.5);
+        ctx.fill();
+        ctx.restore();
+        ctx.restore();
+      });
+
+      state.shellFragments.forEach(sf => {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, sf.alpha);
+        ctx.translate(sf.x, sf.y);
+        ctx.rotate(sf.rot);
+        ctx.fillStyle = '#fed7aa';
+        ctx.fillRect(-sf.size, -sf.size * 0.5, sf.size * 2, sf.size);
+        ctx.restore();
+      });
+    }
+
+    function renderSteamAndGuides(time) {
+      state.steam.forEach(s => {
+        ctx.save();
+        ctx.fillStyle = `rgba(255, 255, 255, ${Math.max(0, s.alpha)})`;
+        ctx.beginPath();
+        safeArc(ctx, s.x, s.y, s.r);
+        ctx.fill();
+        ctx.restore();
+      });
+
+      if (!hasCrustBase() && !state.isPlated) {
+        const c = state.cookCenter;
+        const pulse = 1 + Math.sin(time * 4) * 0.04;
+        ctx.save();
+        ctx.strokeStyle = 'rgba(251, 191, 36, 0.42)';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([7, 6]);
+        ctx.beginPath();
+        safeArc(ctx, c.x, c.y, c.r * 0.85 * pulse);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+      }
+    }
+
+    function renderUglyMungBeanManager(time) {
+      const b = state.bird;
+      let pose = 'idle';
+      if (b.cheerTimer > 0) pose = 'cheer';
+      else if (state.cookBottom > 0.9 || state.cookTop > 0.9) pose = 'worried';
+      else if (state.heatLevel > 0 || hasCrustBase()) pose = 'watch';
+
+      drawUglyMungBeanBird(ctx, b.x, b.y, b.scale, {
+        pose,
+        time,
+        hopY: b.hopY
+      });
+
+      // 大字高對比對話氣泡（自動邊界裁切防護）
+      if (b.speech && b.speechTimer > 0) {
+        ctx.save();
+        const fontSize = Math.max(13, Math.min(16, Math.round(state.width * 0.036)));
+        ctx.font = `800 ${fontSize}px "Noto Sans TC", sans-serif`;
+        const maxBoxW = Math.min(state.width - 20, 270);
+        const words = b.speech.split('');
+        const lines = [];
+        let cur = '';
+        for (const ch of words) {
+          if (ctx.measureText(cur + ch).width > maxBoxW - 22) {
+            lines.push(cur);
+            cur = ch;
+          } else {
+            cur += ch;
+          }
+        }
+        if (cur) lines.push(cur);
+
+        const lineH = fontSize + 5;
+        const boxW = Math.min(
+          maxBoxW,
+          Math.max(110, Math.max(...lines.map(l => ctx.measureText(l).width)) + 22)
+        );
+        const boxH = lines.length * lineH + 14;
+
+        let bx = b.x - boxW * 0.68;
+        bx = Math.max(8, Math.min(state.width - boxW - 8, bx));
+        let by = b.y - 46 * b.scale - boxH - 8;
+        by = Math.max(8, by);
+
+        // 氣泡陰影與暖奶油底色
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
+        ctx.beginPath();
+        ctx.roundRect(bx + 2, by + 3, boxW, boxH, 12);
+        ctx.fill();
+
+        ctx.fillStyle = '#fffbeb';
+        ctx.strokeStyle = '#3e4434';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(bx, by, boxW, boxH, 12);
+        ctx.fill();
+        ctx.stroke();
+
+        // 指向醜綠豆的小三角尾巴
+        const tailX = Math.max(bx + 14, Math.min(bx + boxW - 14, b.x - 6));
+        ctx.fillStyle = '#fffbeb';
+        ctx.beginPath();
+        ctx.moveTo(tailX - 6, by + boxH - 1);
+        ctx.lineTo(tailX + 2, by + boxH + 7);
+        ctx.lineTo(tailX + 6, by + boxH - 1);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // 氣泡文字
+        ctx.fillStyle = '#1c1917';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        lines.forEach((line, idx) => {
+          ctx.fillText(line, bx + 11, by + 7 + idx * lineH);
+        });
+        ctx.restore();
+      }
+    }
+
+    function renderBirdHearts() {
+      state.birdHearts.forEach(bh => {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, bh.alpha);
+        ctx.fillStyle = '#fb7185';
+        ctx.font = 'bold 15px sans-serif';
+        ctx.fillText('♥', bh.x, bh.y);
+        ctx.restore();
+      });
+    }
+
+    function renderHovering25DTool() {
+      if (!state.pointer.active) return;
+      const tx = state.pointer.x;
+      const ty = state.pointer.y - 34; // 偏移於手指上方避免遮擋視線
+      const tool = state.activeTool;
+
+      ctx.save();
+      ctx.translate(tx, ty);
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.5)';
+      ctx.shadowBlur = 8;
+      ctx.shadowOffsetY = 5;
+
+      if (tool === 'spatula') {
+        ctx.fillStyle = '#78350f';
+        ctx.beginPath();
+        ctx.roundRect(-4, -34, 8, 22, 3);
+        ctx.fill();
+        ctx.fillStyle = '#d4d4d8';
+        ctx.beginPath();
+        ctx.roundRect(-16, -12, 32, 24, 4);
+        ctx.fill();
+      } else if (tool === 'knife') {
+        ctx.fillStyle = '#451a03';
+        ctx.beginPath();
+        ctx.roundRect(-4, -32, 8, 18, 3);
+        ctx.fill();
+        ctx.fillStyle = '#e4e4e7';
+        ctx.beginPath();
+        ctx.roundRect(-18, -14, 36, 16, 2);
+        ctx.fill();
+      } else if (tool === 'soy' || tool === 'chili') {
+        ctx.fillStyle = tool === 'soy' ? '#451a03' : '#dc2626';
+        ctx.beginPath();
+        ctx.roundRect(-9, -24, 18, 26, 6);
+        ctx.fill();
+        ctx.fillStyle = '#fef3c7';
+        ctx.beginPath();
+        ctx.moveTo(-4, 2);
+        ctx.lineTo(0, 12);
+        ctx.lineTo(4, 2);
+        ctx.closePath();
+        ctx.fill();
+      } else {
+        const iconMap = {
+          oil: '🫗',
+          base: CRUST_CATALOG[state.crustType].icon,
+          egg: '🥚',
+          scallion: '🌿',
+          topping: TOPPING_CATALOG[state.toppingIndex].icon,
+          sesame: '🌾',
+          scraper: '🧹'
+        };
+        ctx.font = '26px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(iconMap[tool] || '🍳', 0, 0);
+      }
+
+      ctx.restore();
+    }
+
+    /**
+     * ============================================================================
+     * 9. UI 控制項綁定、出餐評價與觸控事件監聽
+     * ============================================================================
+     */
+    function setActiveTool(toolId) {
+      state.activeTool = toolId;
+      document.querySelectorAll('.tool-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tool === toolId);
+      });
+    }
+
+    function setCrustType(crustId) {
+      if (!CRUST_CATALOG[crustId]) return;
+      state.crustType = crustId;
+      const info = CRUST_CATALOG[crustId];
+
+      document.querySelectorAll('.crust-select-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.crust === crustId);
+      });
+
+      document.getElementById('active-crust-pill').textContent = `目前：${info.name}`;
+      document.getElementById('base-tool-icon').textContent = info.icon;
+      document.getElementById('base-tool-label').textContent = info.actionLabel;
+      setActiveTool('base');
+    }
+
+    function setHeatLevel(level) {
+      state.heatLevel = level;
+      const labels = ['關火', '小火', '中火', '大火'];
+      document.getElementById('flame-badge').textContent = labels[level] || '關火';
+      document.querySelectorAll('.heat-btn').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.heat) === level);
+      });
+      SoundEngine.unlock();
+      SoundEngine.playTone(360 + level * 90, 'triangle', 0.08, 0.12, 260);
+      if (level > 0 && state.oilPools.length === 0 && !hasCrustBase()) {
+        birdSay(`已開啟${labels[level]}！接著用「沙拉油」點擊煎台潤鍋吧！`, false);
+      }
+    }
+
+    function evaluateAndServe() {
+      if (!hasCrustBase()) {
+        birdSay('啾啾！煎台上還沒有蛋餅呢，先選餅皮下鍋吧！', false, 3.2);
+        return;
+      }
+
+      const crustObj = CRUST_CATALOG[state.crustType];
+      const topObj = TOPPING_CATALOG[state.toppingIndex];
+      const hasEgg = state.eggs.length > 0;
+      const hasTopping = state.toppings.length > 0 || state.scallions.length > 0;
+      const hasSauce = state.sauceRibbons.length > 0;
+      const cookAvg = (state.cookBottom + state.cookTop) * 0.5;
+
+      let stars = 3;
+      if (hasEgg) stars++;
+      if (hasTopping && hasSauce) stars++;
+      if (cookAvg > 0.98) stars = Math.max(2, stars - 1);
+
+      let orderBonusText = '';
+      if (state.businessMode) {
+        const matchCrust = state.crustType === state.currentOrder.crust;
+        const matchTop = state.toppings.some(t => t.type === state.currentOrder.topping);
+        if (matchCrust && matchTop) {
+          stars = 5;
+          orderBonusText = '完全符合點菜單指定口味，客人超級滿意！';
+        } else if (!matchCrust) {
+          orderBonusText = `客人原本點的是「${CRUST_CATALOG[state.currentOrder.crust].name}」，下次注意看點菜單喔！`;
+        }
+      }
+
+      state.completedOrders += 1;
+      document.getElementById('order-score-badge').textContent = `累計 ${state.completedOrders} 份`;
+
+      document.getElementById('review-title').textContent = `${crustObj.name}${topObj.name}蛋餅`;
+      document.getElementById('review-stars').textContent = '⭐'.repeat(stars);
+      document.getElementById('review-crust-stat').textContent =
+        cookAvg > 0.95 ? '微焦香脆（火候偏旺）' :
+        state.crustType === 'batter' ? '外酥冰花內 Q 彈' :
+        state.crustType === 'yuba' ? '金黃千層豆香脆' : '層層酥鬆喀滋響';
+
+      document.getElementById('review-topping-stat').textContent =
+        state.toppings.some(t => t.type === 'zucchini') ? '鮮甜節瓜水潤脆嫩' :
+        hasTopping ? `${topObj.name}香氣十足` : '原味經典蛋香';
+
+      document.getElementById('review-comment').textContent =
+        orderBonusText || (stars >= 5
+          ? '「啾啾！這個火候跟焦香層次太完美啦，客人都豎起大拇指！」'
+          : '「啾！熱騰騰出爐真香，下次記得打蛋、加料再淋醬會更滿分喔！」');
+
+      SoundEngine.playBell();
+      triggerHaptic(30);
+      birdSay('啾啾！蛋餅出餐大成功！', true, 4.5);
+      document.getElementById('review-modal').classList.remove('hidden');
+    }
+
+    function bindUIEvents() {
+      // 爐火控制
+      document.querySelectorAll('.heat-btn').forEach(btn => {
+        btn.addEventListener('click', () => setHeatLevel(Number(btn.dataset.heat)));
+      });
+
+      // 三種餅皮選擇
+      document.querySelectorAll('.crust-select-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          SoundEngine.unlock();
+          setCrustType(btn.dataset.crust);
+        });
+      });
+
+      // 工具選擇
+      document.querySelectorAll('.tool-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          SoundEngine.unlock();
+          setActiveTool(btn.dataset.tool);
+        });
+      });
+
+      // 循環切換配料（新鮮節瓜 <-> 起司 <-> 玉米 <-> 培根 <-> 肉鬆 <-> 九層塔）
+      document.getElementById('btn-cycle-topping').addEventListener('click', (e) => {
+        e.stopPropagation();
+        SoundEngine.unlock();
+        state.toppingIndex = (state.toppingIndex + 1) % TOPPING_CATALOG.length;
+        const cur = TOPPING_CATALOG[state.toppingIndex];
+        document.getElementById('topping-icon').textContent = cur.icon;
+        document.getElementById('topping-label').textContent = cur.shortName;
+        setActiveTool('topping');
+        SoundEngine.playTone(720, 'sine', 0.06, 0.1, 960);
+      });
+
+      // 點菜單開關
+      const drawer = document.getElementById('order-drawer');
+      document.getElementById('btn-toggle-order').addEventListener('click', () => {
+        drawer.classList.toggle('hidden');
+      });
+      document.getElementById('btn-close-order').addEventListener('click', () => {
+        drawer.classList.add('hidden');
+      });
+
+      // 營業 / 自由模式切換
+      document.getElementById('btn-mode').addEventListener('click', (e) => {
+        state.businessMode = !state.businessMode;
+        e.target.textContent = state.businessMode ? '營業中' : '自由做';
+        birdSay(state.businessMode ? '切換為營業模式，照點菜單做更賺好評！' : '自由料理模式，隨心所欲搭配喜歡的味道吧！', false);
+      });
+
+      // 晨光 / 暖燈切換
+      document.getElementById('btn-lighting').addEventListener('click', (e) => {
+        state.warmLighting = !state.warmLighting;
+        e.target.textContent = state.warmLighting ? '🏮' : '☀️';
+      });
+
+      // 音效開關
+      document.getElementById('btn-sound').addEventListener('click', (e) => {
+        SoundEngine.enabled = !SoundEngine.enabled;
+        e.target.textContent = SoundEngine.enabled ? '🔊' : '🔇';
+        if (!SoundEngine.enabled) SoundEngine.updateSizzle(0);
+      });
+
+      // 出餐按鈕與下一單按鈕
+      document.getElementById('btn-serve-now').addEventListener('click', evaluateAndServe);
+      document.getElementById('btn-next-order').addEventListener('click', () => {
+        document.getElementById('review-modal').classList.add('hidden');
+        resetGriddleFood(false);
+        generateNewOrder();
+        setActiveTool('oil');
+        birdSay('新訂單來囉！快打開點菜單看看客人點什麼吧！', false);
+      });
+
+      // 畫布指標觸控與滑鼠互動
+      function getCanvasCoords(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: clientX - rect.left,
+          y: clientY - rect.top
+        };
+      }
+
+      canvas.addEventListener('pointerdown', (e) => {
+        SoundEngine.unlock();
+        const pos = getCanvasCoords(e.clientX, e.clientY);
+        state.pointer.active = true;
+        state.pointer.x = pos.x;
+        state.pointer.y = pos.y;
+        applyToolAt(pos.x, pos.y, false);
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (!state.pointer.active) return;
+        const pos = getCanvasCoords(e.clientX, e.clientY);
+        state.pointer.x = pos.x;
+        state.pointer.y = pos.y;
+        applyToolAt(pos.x, pos.y, true);
+      });
+
+      const endPointer = () => {
+        state.pointer.active = false;
+      };
+      canvas.addEventListener('pointerup', endPointer);
+      canvas.addEventListener('pointercancel', endPointer);
+      canvas.addEventListener('pointerleave', endPointer);
+    }
+
+    /**
+     * ============================================================================
+     * 10. 啟動與主動畫迴圈
+     * ============================================================================
+     */
+    let lastTimestamp = 0;
+    function gameLoop(timestamp) {
+      if (!lastTimestamp) lastTimestamp = timestamp;
+      const dt = Math.min(0.05, (timestamp - lastTimestamp) / 1000);
+      lastTimestamp = timestamp;
+      const time = timestamp / 1000;
+
+      updateSimulation(dt);
+      render(time);
+      requestAnimationFrame(gameLoop);
+    }
+
+    window.addEventListener('load', () => {
+      bindUIEvents();
+      generateNewOrder();
+      resizeStage();
+
+      if (typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(() => resizeStage());
+        const wrapper = document.getElementById('stage-wrapper');
+        if (wrapper) ro.observe(wrapper);
+      }
+      window.addEventListener('resize', resizeStage);
+
+      requestAnimationFrame(gameLoop);
+    });
+  </script>
+</body>
+</html>
