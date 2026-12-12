@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>鹽酥雞職人：醜綠豆店長版</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--brown:#3b2214;--cream:#fff9eb;--red:#c43622;--orange:#d96a35;--gold:#f5b83d;--green:#5d8f49}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:#2b1a10;overflow-x:hidden}
+body{margin:0 auto;width:100%;max-width:480px;height:100dvh;display:flex;flex-direction:column;overflow:hidden;color:var(--brown);
+ font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,-apple-system,sans-serif;
+ background:radial-gradient(320px 190px at 10% 90px,rgba(255,176,84,.30),transparent 68%),radial-gradient(320px 200px at 92% 220px,rgba(255,140,66,.20),transparent 68%),repeating-linear-gradient(93deg,rgba(146,98,54,.07) 0 2px,transparent 2px 13px),linear-gradient(180deg,#fdf3dc,#f6e7c8 34%,#ecd7ae 68%,#dfc294);
+ box-shadow:0 0 42px rgba(18,9,4,.45)}
+.hidden{display:none!important}
+button{font-family:inherit;cursor:pointer;touch-action:manipulation}
+.ugb-back-street{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);right:max(calc(env(safe-area-inset-right,0px) + 10px),calc((100vw - 480px)/2 + 10px));z-index:10001;pointer-events:auto;height:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:0 14px;border-radius:999px;background:#729B53;color:#fff;border:2.5px solid #3E2723;font-size:13px;font-weight:900;line-height:1;white-space:nowrap;box-shadow:0 2px 0 #3E2723}
+.ugb-back-street:active{transform:translateY(1px);box-shadow:none}
+header{flex:none;min-height:60px;padding:8px 132px 6px 10px;display:flex;align-items:center;gap:8px}
+.brand{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(180deg,#d6452d,#a92a16);color:#fff9eb;border:2.5px solid var(--brown);border-radius:14px;padding:7px 12px;font-family:"Noto Serif TC",serif;font-weight:900;font-size:19px;box-shadow:0 2px 0 var(--brown);white-space:nowrap}
+.icon-btn{flex:none;width:44px;height:44px;border-radius:12px;border:2.5px solid var(--brown);background:#fffdf7;font-size:17px;font-weight:900;color:var(--brown);box-shadow:0 2px 0 var(--brown)}
+#order-card{flex:none;margin:2px 10px 6px;background:linear-gradient(180deg,#fffdf7,#fdf0d2);border:2.5px solid var(--brown);border-radius:16px;padding:7px 10px;box-shadow:0 3px 0 rgba(59,34,20,.55)}
+#order-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#order-title{font-family:"Noto Serif TC",serif;font-weight:900;font-size:16px;color:#8f2413;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#order-stats{flex:none;font-size:11.5px;font-weight:900;color:#6e472b}
+#order-pills{display:flex;gap:5px;margin-top:5px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
+#order-pills::-webkit-scrollbar{display:none}
+.pill{flex:none;display:inline-flex;align-items:center;gap:3px;background:#fff;border:1.8px solid var(--brown);border-radius:999px;padding:2px 9px;font-size:12px;font-weight:900;color:var(--brown)}
+.pill.spice{background:#fde3dc}.pill.season{background:#e8f0d8}
+#canvas-wrap{flex:1 1 auto;min-height:230px;margin:0 10px;position:relative;border:3px solid var(--brown);border-radius:18px;overflow:hidden;background:#f3dfba;box-shadow:inset 0 2px 10px rgba(59,34,20,.25),0 3px 0 rgba(59,34,20,.5)}
+#game-canvas{display:block;width:100%;height:100%;touch-action:none}
+#hint{flex:none;margin:6px 10px 0;background:#3b2214;color:#ffe9bd;border:2px solid #241407;border-radius:12px;padding:6px 10px;font-size:13px;font-weight:900;text-align:center;line-height:1.35}
+#controls{flex:none;padding:7px 10px 2px;display:flex;flex-direction:column;gap:6px}
+.row{display:flex;gap:6px;align-items:stretch}
+.row-label{flex:none;width:30px;display:flex;align-items:center;justify-content:center;background:var(--brown);color:#ffe9bd;border-radius:10px;font-size:12px;font-weight:900;writing-mode:vertical-rl;letter-spacing:2px;padding:4px 0}
+.grid{flex:1;display:grid;gap:6px}
+.grid.items{grid-template-columns:repeat(3,1fr)}
+.grid.seasons{grid-template-columns:repeat(4,1fr)}
+.item-btn,.season-btn{min-height:46px;border:2.5px solid var(--brown);border-radius:13px;background:linear-gradient(180deg,#fffdf7,#f7e7c6);color:var(--brown);font-size:14px;font-weight:900;box-shadow:0 2px 0 var(--brown);padding:3px 2px;line-height:1.2}
+.item-btn small,.season-btn small{display:block;font-size:10.5px;font-weight:900;color:#8a5a33}
+.item-btn.selected{background:linear-gradient(180deg,#ffe49e,#f5b83d);color:#3b1d05;box-shadow:0 2px 0 var(--brown),inset 0 0 0 2px #fff3cf}
+.season-btn.selected{background:linear-gradient(180deg,#b7d69a,#7fae5f);color:#17300d}
+.item-btn:disabled,.season-btn:disabled{opacity:.45;cursor:default}
+.fire-btn{flex:1;min-height:42px;border:2.5px solid var(--brown);border-radius:999px;background:#fffdf7;color:var(--brown);font-size:14px;font-weight:900;box-shadow:0 2px 0 var(--brown)}
+.fire-btn.active{background:linear-gradient(180deg,#fbbf24,#f97316);color:#2a1503}
+#temp-read{flex:none;min-width:86px;display:flex;align-items:center;justify-content:center;background:#241407;color:#ffd98a;border:2.5px solid var(--brown);border-radius:999px;font-size:14px;font-weight:900}
+.action-btn{flex:1;min-height:50px;border:3px solid var(--brown);border-radius:15px;font-size:17px;font-weight:900;box-shadow:0 3px 0 var(--brown);color:#fff;text-shadow:0 1px 2px rgba(59,34,20,.5)}
+#btn-main{background:linear-gradient(180deg,#d96a35,#b84a1b)}
+#btn-main:disabled{opacity:.45;cursor:default}
+#btn-redo{flex:none;width:92px;background:linear-gradient(180deg,#8a6a4a,#6e4f30);font-size:14px}
+footer{flex:none;text-align:center;font-size:10.5px;line-height:1.5;font-weight:700;color:#6e472b;padding:4px 12px calc(5px + env(safe-area-inset-bottom,0px))}
+#result-modal{position:fixed;inset:0;z-index:10002;display:flex;align-items:center;justify-content:center;background:rgba(36,20,7,.55);padding:18px}
+.result-card{width:min(400px,100%);background:linear-gradient(180deg,#fffdf7,#fdf0d2);border:3px solid var(--brown);border-radius:20px;padding:18px 16px;text-align:center;box-shadow:0 8px 28px rgba(0,0,0,.4)}
+.result-card h2{margin:0;font-family:"Noto Serif TC",serif;font-size:22px;color:#8f2413}
+#result-stars{font-size:30px;letter-spacing:4px;margin:6px 0 2px;color:#f5a623;text-shadow:0 1px 0 #8a5a00}
+#result-lines{text-align:left;background:#fff;border:2px solid #d8bd8d;border-radius:13px;padding:9px 12px;font-size:13.5px;font-weight:800;line-height:1.65;color:#4a2c17}
+#result-revenue{font-size:17px;font-weight:900;color:#8f2413;margin:10px 0}
+#btn-next-order{width:100%;min-height:54px;border:3px solid var(--brown);border-radius:15px;background:linear-gradient(180deg,#cf3a22,#9c1c0e);color:#fff9eb;font-size:18px;font-weight:900;text-shadow:0 1px 2px rgba(0,0,0,.45);box-shadow:0 3px 0 var(--brown)}
+#order-head{display:grid;grid-template-columns:1fr auto;column-gap:8px;row-gap:1px}#order-title{grid-column:1;grid-row:1}#order-stats{grid-column:1;grid-row:2}#btn-mode-switch{grid-column:2;grid-row:1/3;align-self:center;flex:none;min-height:36px;border:2.5px solid var(--brown);border-radius:999px;background:linear-gradient(180deg,#fffdf7,#f7e7c6);color:var(--brown);font-size:12.5px;font-weight:900;padding:0 12px;box-shadow:0 2px 0 var(--brown);white-space:nowrap}
+#mode-screen{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;background:rgba(43,26,16,.45);padding:16px}
+.mode-card{width:min(400px,100%);max-height:calc(100dvh - 32px);overflow-y:auto;background:linear-gradient(180deg,#fffdf7,#fdf0d2);border:3px solid var(--brown);border-radius:22px;padding:14px 16px 16px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.mode-card h2{margin:2px 0 2px;font-family:"Noto Serif TC",serif;font-size:23px;color:#8f2413}
+.mode-card p{margin:0 0 10px;font-size:13.5px;font-weight:800;color:#6e472b;line-height:1.5}
+#mode-mascot{display:block;margin:0 auto}
+.mode-btn{display:block;width:100%;min-height:76px;border:3px solid var(--brown);border-radius:16px;margin-top:10px;padding:10px 14px;text-align:left;color:#fff9eb;box-shadow:0 3px 0 var(--brown)}
+.mode-btn b{display:block;font-size:19px;font-weight:900;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.mode-btn span{display:block;font-size:13px;font-weight:800;line-height:1.45;margin-top:2px;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+#btn-mode-order{background:linear-gradient(180deg,#d96a35,#b84a1b)}
+#btn-mode-free{background:linear-gradient(180deg,#7fae5f,#4d7a35)}
+.mode-btn:active{transform:translateY(2px);box-shadow:none}
+#btn-result-mode{width:100%;min-height:46px;margin-top:8px;border:2.5px solid var(--brown);border-radius:13px;background:linear-gradient(180deg,#fffdf7,#f7e7c6);color:var(--brown);font-size:15px;font-weight:900;box-shadow:0 2px 0 var(--brown)}
+@media (max-height:760px){
+ header{min-height:52px;padding-top:5px}.brand{font-size:16px;padding:5px 9px}.icon-btn{width:38px;height:38px}
+ #order-card{padding:5px 8px}#order-title{font-size:14px}
+ #canvas-wrap{min-height:200px}
+ .item-btn,.season-btn{min-height:40px;font-size:13px}
+ .fire-btn{min-height:36px}#temp-read{min-width:76px;font-size:13px}
+ .action-btn{min-height:44px;font-size:15px}
+ #hint{font-size:12px;padding:4px 8px}
+}
+</style>
+</head>
+<body>
+<button type="button" id="ugb-back-street" class="ugb-back-street" aria-label="回商店街">🏠 回商店街</button>
+<header>
+  <span class="brand">🍗 鹽酥雞職人</span>
+  <button type="button" id="btn-sound" class="icon-btn" aria-label="音效開關">🔊</button>
+</header>
+
+<section id="order-card" aria-label="客人訂單">
+  <div id="order-head">
+    <div id="order-title">1號桌 · 經典鹽酥雞</div>
+    <div id="order-stats">出餐: 0份 | 最高: 0分</div>
+    <button type="button" id="btn-mode-switch" aria-label="切換模式">切換模式</button>
+  </div>
+  <div id="order-pills"></div>
+</section>
+
+<div id="canvas-wrap"><canvas id="game-canvas"></canvas></div>
+<div id="hint">點選客人要的品項，再按「下鍋油炸」！</div>
+
+<section id="controls">
+  <div class="row">
+    <div class="row-label">選料</div>
+    <div class="grid items" id="item-grid"></div>
+  </div>
+  <div class="row" id="fire-row">
+    <div id="temp-read">🌡️ 28°C</div>
+    <button type="button" class="fire-btn" data-fire="0">關火</button>
+    <button type="button" class="fire-btn" data-fire="1">小火</button>
+    <button type="button" class="fire-btn active" data-fire="2">中火</button>
+    <button type="button" class="fire-btn" data-fire="3">大火</button>
+  </div>
+  <div class="row">
+    <div class="row-label">調味</div>
+    <div class="grid seasons" id="season-grid"></div>
+  </div>
+  <div class="row">
+    <button type="button" id="btn-redo" class="action-btn">🗑️ 重做</button>
+    <button type="button" id="btn-main" class="action-btn">🔥 下鍋油炸</button>
+  </div>
+</section>
+
+<footer>© 2026 by Y Dot Studio. Powered and secured by 歪點子創意設計工作室</footer>
+
+<div id="result-modal" class="hidden" role="dialog" aria-label="出餐結算">
+  <div class="result-card">
+    <h2 id="result-title">鹽酥雞完成！</h2>
+    <div id="result-stars">★★★★★</div>
+    <div id="result-lines"></div>
+    <div id="result-revenue">營收 +$0</div>
+    <button type="button" id="btn-next-order">接下一張訂單 🍗</button>
+    <button type="button" id="btn-result-mode">切換模式</button>
+  </div>
+</div>
+
+<div id="mode-screen" role="dialog" aria-label="選擇模式">
+  <div class="mode-card">
+    <canvas id="mode-mascot" width="360" height="320" style="width:180px;height:160px" aria-hidden="true"></canvas>
+    <h2>鹽酥雞職人</h2>
+    <p>店長醜綠豆邀你開炸！先選一種模式：</p>
+    <button type="button" class="mode-btn" id="btn-mode-order"><b>🧾 點餐模式</b><span>照客人訂單選料調味，拚星等、得分與營收，挑戰最高分！</span></button>
+    <button type="button" class="mode-btn" id="btn-mode-free"><b>🎨 自由模式</b><span>沒有訂單限制，自由選料加量、任意調味，炸出你的招牌創作！</span></button>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var ITEMS=[
+ {id:'chicken',name:'鹽酥雞',icon:'🍗',price:70,raw:'#e8b48c',gold:'#c97b2e',dark:'#6e3a12',shape:'chunk',pieces:7},
+ {id:'tempura',name:'甜不辣',icon:'🍢',price:45,raw:'#e9c9a8',gold:'#d99a4e',dark:'#7a4a1c',shape:'oval',pieces:5},
+ {id:'beans',name:'四季豆',icon:'🫛',price:40,raw:'#7fae5f',gold:'#5d8f49',dark:'#33511f',shape:'bean',pieces:8},
+ {id:'corn',name:'玉米',icon:'🌽',price:45,raw:'#f2d06b',gold:'#e0a92e',dark:'#8a5f10',shape:'corn',pieces:4},
+ {id:'mushroom',name:'杏鮑菇',icon:'🍄',price:50,raw:'#e6d7bd',gold:'#c99a5b',dark:'#6e4a22',shape:'mushroom',pieces:5},
+ {id:'skin',name:'雞皮',icon:'✨',price:55,raw:'#eec39a',gold:'#d98a35',dark:'#7a3f10',shape:'skin',pieces:6}
+];
+var SEASONS=[
+ {id:'pepper',name:'胡椒鹽',icon:'🧂'},
+ {id:'chili',name:'辣椒粉',icon:'🌶️'},
+ {id:'basil',name:'九層塔',icon:'🌿'},
+ {id:'garlic',name:'蒜酥',icon:'🧄'}
+];
+var SPICES=['不辣','小辣','中辣','大辣'];
+var ORDERS=[
+ {table:'1號桌',title:'經典鹽酥雞',items:['chicken','beans'],spice:1,seasons:['pepper','basil']},
+ {table:'2號桌',title:'夜市綜合炸物',items:['chicken','tempura','corn'],spice:2,seasons:['pepper','chili','basil']},
+ {table:'3號桌',title:'蒜香雞皮拼盤',items:['skin','mushroom'],spice:1,seasons:['pepper','garlic']},
+ {table:'4號桌',title:'蔬食炸物籃',items:['beans','corn','mushroom'],spice:0,seasons:['pepper','basil']},
+ {table:'5號桌',title:'爆辣鹽酥雞',items:['chicken','skin','tempura'],spice:3,seasons:['chili','basil','garlic']},
+ {table:'6號桌',title:'九層塔鹽酥雞',items:['chicken','tempura'],spice:2,seasons:['pepper','chili','basil']},
+ {table:'7號桌',title:'黃金玉米雞',items:['chicken','corn'],spice:0,seasons:['pepper','garlic']},
+ {table:'8號桌',title:'職人全餐',items:['chicken','tempura','beans','mushroom'],spice:2,seasons:['pepper','chili','basil','garlic']}
+];
+function itemById(id){for(var i=0;i<ITEMS.length;i++)if(ITEMS[i].id===id)return ITEMS[i];return null;}
+function seasonById(id){for(var i=0;i<SEASONS.length;i++)if(SEASONS[i].id===id)return SEASONS[i];return null;}
+
+var state={
+ mode:null, qty:{},
+ phase:'mode',
+ orderIndex:0, order:null,
+ selected:{}, seasons:{},
+ fire:2, temp:28, doneness:0, drainTimer:0, basilSizzle:0,
+ revenue:0, served:0, best:0, muted:false, time:0
+};
+try{
+ var saved=JSON.parse(localStorage.getItem('friedchicken-save-v1')||'null');
+ if(saved){state.revenue=saved.revenue||0;state.served=saved.served||0;state.best=saved.best||0;}
+}catch(e){}
+function save(){try{localStorage.setItem('friedchicken-save-v1',JSON.stringify({revenue:state.revenue,served:state.served,best:state.best}));}catch(e){}}
+
+var $=function(id){return document.getElementById(id);};
+var canvas=$('game-canvas'), ctx=canvas.getContext('2d');
+var W=360,H=300,DPR=1;
+function resize(){
+ var r=canvas.parentElement.getBoundingClientRect();
+ DPR=Math.min(window.devicePixelRatio||1,2.5);
+ W=Math.max(280,r.width); H=Math.max(200,r.height);
+ canvas.width=Math.round(W*DPR); canvas.height=Math.round(H*DPR);
+ canvas.style.width=W+'px'; canvas.style.height=H+'px';
+}
+window.addEventListener('resize',resize);
+if(typeof ResizeObserver!=='undefined'){
+ var ugbRO=new ResizeObserver(function(){resize();});
+ ugbRO.observe(canvas.parentElement);
+}
+
+var AC=null;
+function beep(freq,dur,type,vol){
+ if(state.muted)return;
+ try{
+  AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+  var o=AC.createOscillator(),g=AC.createGain();
+  o.type=type||'sine';o.frequency.value=freq;
+  g.gain.setValueAtTime(vol||0.06,AC.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.0001,AC.currentTime+(dur||0.12));
+  o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+(dur||0.12));
+ }catch(e){}
+}
+
+function currentOrder(){return ORDERS[state.orderIndex%ORDERS.length];}
+function renderOrder(){
+ $('order-stats').textContent='出餐: '+state.served+'份 | 最高: '+state.best+'分';
+ if(state.mode==='free'){
+  $('order-title').textContent='🎨 自由模式 · 自由創作';
+  $('order-pills').innerHTML='<span class="pill">自由選料・可加量</span><span class="pill season">任意調味</span><span class="pill spice">依熟度評價・不扣分</span>';
+  return;
+ }
+ var o=state.order;
+ if(!o){$('order-title').textContent='鹽酥雞職人';$('order-pills').innerHTML='<span class="pill">請先選擇模式</span>';return;}
+ $('order-title').textContent=o.table+' · '+o.title;
+ var html='';
+ o.items.forEach(function(id){var it=itemById(id);html+='<span class="pill">'+it.icon+' '+it.name+'</span>';});
+ html+='<span class="pill spice">🌶️ 辣度 '+SPICES[o.spice]+'</span>';
+ o.seasons.forEach(function(id){var s=seasonById(id);html+='<span class="pill season">'+s.icon+' '+s.name+'</span>';});
+ $('order-pills').innerHTML=html;
+}
+function renderButtons(){
+ var ig=$('item-grid');ig.innerHTML='';
+ ITEMS.forEach(function(it){
+  var b=document.createElement('button');b.type='button';
+  var q=state.mode==='free'?(state.qty[it.id]||0):(state.selected[it.id]?1:0);
+  b.className='item-btn'+(q>0?' selected':'');
+  b.innerHTML=it.icon+' '+it.name+(q>1?' ×'+q:'')+'<small>$'+(it.price*Math.max(1,q))+(state.mode==='free'&&q>0?'（再點加量）':'')+'</small>';
+  b.disabled=state.phase!=='select';
+  b.addEventListener('click',function(){selectItem(it.id);});
+  ig.appendChild(b);
+ });
+ var sg=$('season-grid');sg.innerHTML='';
+ SEASONS.forEach(function(s){
+  var b=document.createElement('button');b.type='button';
+  b.className='season-btn'+(state.seasons[s.id]?' selected':'');
+  b.innerHTML=s.icon+' '+s.name;
+  b.disabled=state.phase!=='season';
+  b.addEventListener('click',function(){addSeasoning(s.id);});
+  sg.appendChild(b);
+ });
+ document.querySelectorAll('.fire-btn').forEach(function(b){
+  b.classList.toggle('active',Number(b.dataset.fire)===state.fire);
+ });
+ var main=$('btn-main');
+ if(state.phase==='select'){main.textContent='🔥 下鍋油炸';main.disabled=selectedIds().length===0;}
+ else if(state.phase==='frying'){main.textContent='🧺 起鍋瀝油';main.disabled=false;}
+ else if(state.phase==='draining'){main.textContent='瀝油中…';main.disabled=true;}
+ else if(state.phase==='season'){main.textContent='🛍️ 裝袋出餐';main.disabled=false;}
+ else{main.textContent='營業中…';main.disabled=true;}
+ $('temp-read').textContent='🌡️ '+Math.round(state.temp)+'°C';
+}
+function setHint(t){$('hint').textContent=t;}
+function selectedIds(){
+ if(state.mode==='free')return Object.keys(state.qty).filter(function(k){return state.qty[k]>0;});
+ return Object.keys(state.selected).filter(function(k){return state.selected[k];});
+}
+function qtyOf(id){return state.mode==='free'?(state.qty[id]||0):(state.selected[id]?1:0);}
+
+function newOrder(){
+ state.order=currentOrder();
+ state.phase='select';state.selected={};state.qty={};state.seasons={};
+ state.doneness=0;state.temp=28;state.fire=2;state.basilSizzle=0;
+ renderOrder();renderButtons();
+ if(state.mode==='free')setHint('自由選料！點品項加量（最多3份，再點一次取消），選好按「下鍋油炸」！');
+ else setHint('點選客人要的品項，再按「下鍋油炸」！');
+}
+function setMode(mode){
+ state.mode=mode;
+ $('mode-screen').classList.add('hidden');
+ $('result-modal').classList.add('hidden');
+ beep(mode==='free'?784:660,0.12,'triangle',0.06);
+ newOrder();
+}
+function showModeScreen(){
+ state.phase='mode';
+ $('result-modal').classList.add('hidden');
+ $('mode-screen').classList.remove('hidden');
+ renderOrder();renderButtons();drawModeMascot();
+ setHint('先選一種模式：點餐模式或自由模式！');
+}
+function drawModeMascot(){
+ var mc=$('mode-mascot');if(!mc)return;
+ var mctx=mc.getContext('2d');if(!mctx)return;
+ var old=ctx;ctx=mctx;
+ ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,180,160);
+ drawMascot(90,72,40,0.6);
+ ctx=old;
+}
+function selectItem(id){
+ if(state.phase!=='select')return;
+ if(state.mode==='free'){
+  state.qty[id]=((state.qty[id]||0)+1)%4;
+  beep(state.qty[id]?520+state.qty[id]*110:440,0.08,'triangle',0.05);
+ }else{
+  state.selected[id]=!state.selected[id];
+  beep(state.selected[id]?660:440,0.08,'triangle',0.05);
+ }
+ renderButtons();
+}
+function startFry(){
+ if(state.phase!=='select'||selectedIds().length===0)return;
+ state.phase='frying';state.doneness=0;
+ beep(220,0.25,'sawtooth',0.03);
+ setHint('油鍋滋滋作響！看著熟度表，75%～92% 黃金區間起鍋！');
+ renderButtons();
+}
+function liftOut(){
+ if(state.phase!=='frying')return;
+ state.phase='draining';state.drainTimer=1.2;
+ beep(520,0.15,'triangle',0.06);
+ setHint('起鍋瀝油中，抖一抖把油瀝乾…');
+ renderButtons();
+}
+function addSeasoning(id){
+ if(state.phase!=='season')return;
+ state.seasons[id]=!state.seasons[id];
+ if(id==='basil'&&state.seasons[id])state.basilSizzle=1.6;
+ beep(760,0.09,'triangle',0.05);
+ renderButtons();
+}
+function serve(){
+ if(state.phase!=='season')return;
+ if(state.mode==='free'){serveFree();return;}
+ var o=state.order,score=100,lines=[];
+ var missing=o.items.filter(function(id){return !state.selected[id];});
+ var extra=selectedIds().filter(function(id){return o.items.indexOf(id)<0;});
+ if(missing.length===0)lines.push('✅ 品項齊全：'+o.items.map(function(id){return itemById(id).name;}).join('、'));
+ else{score-=missing.length*18;lines.push('⚠️ 少了：'+missing.map(function(id){return itemById(id).name;}).join('、'));}
+ if(extra.length){score-=extra.length*6;lines.push('➕ 多放了：'+extra.map(function(id){return itemById(id).name;}).join('、'));}
+ var d=state.doneness;
+ if(d>=75&&d<=92)lines.push('✅ 熟度 '+Math.round(d)+'%：外酥內嫩，黃金火候！');
+ else if(d<75){score-=Math.round((75-d)*0.9);lines.push('⚠️ 熟度 '+Math.round(d)+'%：還沒炸透，下次多等一下！');}
+ else{score-=Math.round((d-92)*1.4);lines.push('⚠️ 熟度 '+Math.round(d)+'%：炸過頭了，有點焦黑！');}
+ var needSeasons=o.seasons.slice();
+ var missS=needSeasons.filter(function(id){return !state.seasons[id];});
+ var extraS=Object.keys(state.seasons).filter(function(id){return state.seasons[id]&&needSeasons.indexOf(id)<0;});
+ if(missS.length===0)lines.push('✅ 調味到位：'+needSeasons.map(function(id){return seasonById(id).name;}).join('、'));
+ else{score-=missS.length*10;lines.push('⚠️ 少了調味：'+missS.map(function(id){return seasonById(id).name;}).join('、'));}
+ if(extraS.length){score-=extraS.length*4;lines.push('➕ 多加了：'+extraS.map(function(id){return seasonById(id).name;}).join('、'));}
+ if(o.spice===0&&state.seasons.chili){score-=8;lines.push('🌶️ 客人點不辣，卻加了辣椒粉！');}
+ if(o.spice>=2&&!state.seasons.chili)lines.push('🌶️ 客人要'+SPICES[o.spice]+'，辣味不夠過癮！');
+ score=Math.max(5,Math.min(100,Math.round(score)));
+ var base=o.items.reduce(function(s,id){return s+itemById(id).price;},0);
+ var pay=Math.round(base*(0.4+score/100*0.9));
+ state.revenue+=pay;state.served+=1;state.best=Math.max(state.best,score);save();
+ if(window.UGBAch)UGBAch.recordServe('fried',{perfect:score>=100});
+ if(window.UGBDaily)UGBDaily.record('fried',{score:score,revenue:pay});
+ state.phase='done';
+ var stars=score>=90?5:score>=75?4:score>=60?3:score>=45?2:1;
+ $('result-title').textContent=o.title+' 完成！';
+ $('result-stars').textContent='★★★★★'.slice(0,stars)+'☆☆☆☆☆'.slice(0,5-stars);
+ $('result-lines').innerHTML=lines.join('<br>')+'<br>得分 '+score+'/100';
+ $('result-revenue').textContent='營收 +$'+pay+'（累計 $'+state.revenue+'）';
+ $('btn-next-order').textContent='接下一張訂單 🍗';
+ $('result-modal').classList.remove('hidden');
+ beep(880,0.18,'sine',0.07);setTimeout(function(){beep(1174,0.22,'sine',0.07);},140);
+ renderOrder();renderButtons();
+}
+function serveFree(){
+ var d=state.doneness,score,comment;
+ if(d>=75&&d<=92){score=Math.round(100-Math.abs(d-84)*0.5);comment='外酥內嫩，黃金火候，職人級創作！';}
+ else if(d<75){score=Math.max(40,Math.round(90-(75-d)));comment='還沒炸透，下次在油鍋裡多等一下會更酥！';}
+ else{score=Math.max(30,Math.round(90-(d-92)*1.5));comment='炸過頭有點焦，下次早一點起鍋！';}
+ var ids=selectedIds();
+ var itemLine=ids.map(function(id){var q=qtyOf(id);return itemById(id).name+(q>1?'×'+q:'');}).join('、');
+ var seasonIds=Object.keys(state.seasons).filter(function(id){return state.seasons[id];});
+ var seasonLine=seasonIds.length?seasonIds.map(function(id){return seasonById(id).name;}).join('、'):'原味（不加調味）';
+ var pay=ids.reduce(function(s,id){return s+itemById(id).price*qtyOf(id);},0);
+ state.revenue+=pay;state.served+=1;save();
+ if(window.UGBAch)UGBAch.recordServe('fried',{perfect:false});
+ if(window.UGBDaily)UGBDaily.record('fried',{score:score,revenue:pay});
+ state.phase='done';
+ var stars=score>=90?5:score>=75?4:score>=60?3:score>=45?2:1;
+ $('result-title').textContent='🎨 自由創作完成！';
+ $('result-stars').textContent='★★★★★'.slice(0,stars)+'☆☆☆☆☆'.slice(0,5-stars);
+ $('result-lines').innerHTML='🍗 你的創作：'+itemLine+'<br>🧂 調味：'+seasonLine+'<br>🔥 熟度 '+Math.round(d)+'%：'+comment+'<br>自由模式依熟度評價，不計最高分。';
+ $('result-revenue').textContent='營收 +$'+pay+'（累計 $'+state.revenue+'）';
+ $('btn-next-order').textContent='再炸一份 🍗';
+ $('result-modal').classList.remove('hidden');
+ beep(880,0.18,'sine',0.07);setTimeout(function(){beep(1174,0.22,'sine',0.07);},140);
+ renderOrder();renderButtons();
+}
+function nextOrder(){
+ $('result-modal').classList.add('hidden');
+ if(state.mode==='free'){newOrder();return;}
+ state.orderIndex+=1;newOrder();
+}
+$('btn-main').addEventListener('click',function(){
+ if(state.phase==='select')startFry();
+ else if(state.phase==='frying')liftOut();
+ else if(state.phase==='season')serve();
+});
+$('btn-mode-order').addEventListener('click',function(){setMode('order');});
+$('btn-mode-free').addEventListener('click',function(){setMode('free');});
+$('btn-mode-switch').addEventListener('click',showModeScreen);
+$('btn-result-mode').addEventListener('click',showModeScreen);
+$('btn-redo').addEventListener('click',function(){
+ if(state.phase==='done'||state.phase==='mode')return;
+ newOrder();beep(392,0.1,'triangle',0.05);
+});
+$('btn-next-order').addEventListener('click',nextOrder);
+document.querySelectorAll('.fire-btn').forEach(function(b){
+ b.addEventListener('click',function(){state.fire=Number(b.dataset.fire);beep(500+state.fire*90,0.07,'triangle',0.04);renderButtons();});
+});
+$('btn-sound').addEventListener('click',function(){
+ state.muted=!state.muted;$('btn-sound').textContent=state.muted?'🔇':'🔊';
+});
+
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function lerpColor(a,b,t){
+ function p(c){return [parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)];}
+ var A=p(a),B=p(b);
+ return 'rgb('+A.map(function(v,i){return Math.round(v+(B[i]-v)*t);}).join(',')+')';
+}
+function foodColor(it){
+ var d=state.doneness;
+ if(state.phase==='select')return it.raw;
+ if(d<=85)return lerpColor(it.raw,it.gold,Math.min(1,d/85));
+ return lerpColor(it.gold,it.dark,Math.min(1,(d-85)/35));
+}
+function rnd(n){var x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x);}
+function drawFoodPiece(it,x,y,s,rot,seed){
+ seed=seed||0;
+ ctx.save();ctx.translate(x,y);ctx.rotate(rot);
+ var c=foodColor(it);
+ var fried=(state.phase!=='select');
+ var crisp=fried?Math.min(1,state.doneness/90):0;
+ ctx.fillStyle='rgba(59,34,20,.28)';ctx.beginPath();ctx.ellipse(1.5,s*0.44,s*0.64,s*0.2,0,0,7);ctx.fill();
+ ctx.strokeStyle='rgba(90,45,10,.7)';ctx.lineWidth=Math.max(1,s*0.055);ctx.lineJoin='round';
+ function speckles(n,cols,rad,spread){
+  for(var i=0;i<n;i++){
+   var a=rnd(seed*17+i*3.1)*6.28,d=Math.sqrt(rnd(seed*29+i*5.3))*spread;
+   ctx.fillStyle=cols[i%cols.length];
+   ctx.beginPath();ctx.arc(Math.cos(a)*d*s,Math.sin(a)*d*s*0.72,Math.max(0.7,rad*s*(0.6+rnd(seed+i)*0.8)),0,7);ctx.fill();
+  }
+ }
+ function oilSheen(){
+  ctx.strokeStyle='rgba(255,244,200,'+(0.25+crisp*0.4)+')';ctx.lineWidth=Math.max(1,s*0.07);ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(-s*0.42,-s*0.3);ctx.quadraticCurveTo(-s*0.05,-s*0.48,s*0.36,-s*0.3);ctx.stroke();
+ }
+ if(it.shape==='bean'){
+  // 四季豆：一根豆莢，翠綠光澤＋豆粒隆起
+  var bg2=ctx.createLinearGradient(0,-s*0.3,0,s*0.3);
+  bg2.addColorStop(0,fried?'#6da354':'#8fbc72');bg2.addColorStop(0.55,c);bg2.addColorStop(1,fried?'#3f6428':'#5d8f49');
+  ctx.fillStyle=bg2;
+  ctx.beginPath();ctx.moveTo(-s*0.95,0);
+  ctx.quadraticCurveTo(-s*0.4,-s*0.34,s*0.55,-s*0.2);
+  ctx.quadraticCurveTo(s*0.95,-s*0.1,s*0.98,s*0.04);
+  ctx.quadraticCurveTo(s*0.5,s*0.3,-s*0.55,s*0.24);
+  ctx.quadraticCurveTo(-s*0.92,s*0.18,-s*0.95,0);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.fillStyle='rgba(255,255,230,.28)';
+  [-0.55,-0.18,0.2,0.55].forEach(function(bx){ctx.beginPath();ctx.ellipse(bx*s,-s*0.03,s*0.15,s*0.1,0,0,7);ctx.fill();});
+  ctx.strokeStyle='rgba(240,255,220,.65)';ctx.lineWidth=Math.max(1,s*0.06);
+  ctx.beginPath();ctx.moveTo(-s*0.8,-s*0.12);ctx.quadraticCurveTo(0,-s*0.3,s*0.8,-s*0.1);ctx.stroke();
+  speckles(4,['rgba(70,40,10,.5)','rgba(255,230,160,.6)'],0.05,0.7);
+ }else if(it.shape==='corn'){
+  // 玉米段：粒粒分明的玉米粒＋芯
+  var cg=ctx.createLinearGradient(0,-s*0.4,0,s*0.4);
+  cg.addColorStop(0,'#f7dc7a');cg.addColorStop(0.6,c);cg.addColorStop(1,'#c98f1e');
+  ctx.fillStyle=cg;rr(-s*0.82,-s*0.36,s*1.64,s*0.72,s*0.3);ctx.fill();ctx.stroke();
+  for(var row=-1;row<=1;row++)for(var col=-3;col<=3;col++){
+   var kx=col*s*0.22+(row%2?s*0.1:0),ky=row*s*0.21;
+   var kg=ctx.createRadialGradient(kx-s*0.04,ky-s*0.05,1,kx,ky,s*0.13);
+   kg.addColorStop(0,'rgba(255,250,205,.95)');kg.addColorStop(1,'rgba(214,150,30,.55)');
+   ctx.fillStyle=kg;ctx.beginPath();ctx.ellipse(kx,ky,s*0.105,s*0.09,0,0,7);ctx.fill();
+  }
+  oilSheen();
+ }else if(it.shape==='mushroom'){
+  // 杏鮑菇：傘蓋＋菌柄切面年輪
+  ctx.fillStyle='#f6ecd8';rr(-s*0.3,-s*0.05,s*0.6,s*0.62,s*0.2);ctx.fill();ctx.stroke();
+  ctx.strokeStyle='rgba(160,120,70,.55)';ctx.lineWidth=1;
+  [-0.14,0.02,0.18].forEach(function(off){ctx.beginPath();ctx.moveTo(off*s,s*0.02);ctx.lineTo(off*s,s*0.5);ctx.stroke();});
+  var mg=ctx.createLinearGradient(0,-s*0.62,0,0);
+  mg.addColorStop(0,fried?'#d9a960':'#c8a878');mg.addColorStop(1,c);
+  ctx.fillStyle=mg;ctx.strokeStyle='rgba(90,45,10,.7)';
+  ctx.beginPath();ctx.moveTo(-s*0.72,s*0.02);
+  ctx.quadraticCurveTo(-s*0.66,-s*0.58,0,-s*0.62);
+  ctx.quadraticCurveTo(s*0.66,-s*0.58,s*0.72,s*0.02);
+  ctx.quadraticCurveTo(0,s*0.16,-s*0.72,s*0.02);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.strokeStyle='rgba(120,80,40,.5)';
+  [-0.4,-0.18,0.05,0.28].forEach(function(off){ctx.beginPath();ctx.moveTo(off*s,-s*0.02);ctx.quadraticCurveTo(off*s*1.15,-s*0.3,off*s*0.8,-s*0.5);ctx.stroke();});
+  oilSheen();
+ }else if(it.shape==='oval'){
+  // 甜不辣：魚漿橢圓片、氣孔與金黃邊
+  var tg=ctx.createRadialGradient(-s*0.25,-s*0.2,s*0.1,0,0,s*0.85);
+  tg.addColorStop(0,fried?'#f0c078':'#f2d8b2');tg.addColorStop(0.7,c);tg.addColorStop(1,fried?'#a8641e':'#c99a5b');
+  ctx.fillStyle=tg;ctx.beginPath();ctx.ellipse(0,0,s*0.8,s*0.47,0,0,7);ctx.fill();ctx.stroke();
+  ctx.strokeStyle='rgba(150,85,25,'+(0.25+crisp*0.55)+')';ctx.lineWidth=Math.max(1.2,s*0.09);
+  ctx.beginPath();ctx.ellipse(0,0,s*0.72,s*0.4,0,0,7);ctx.stroke();
+  speckles(9,['rgba(255,246,220,.75)','rgba(150,90,35,.45)'],0.045,0.62);
+  oilSheen();
+ }else if(it.shape==='skin'){
+  // 雞皮：捲曲酥脆薄片＋泡泡
+  var sg=ctx.createLinearGradient(-s*0.8,0,s*0.8,0);
+  sg.addColorStop(0,fried?'#e8a84e':'#f0cfa4');sg.addColorStop(0.55,c);sg.addColorStop(1,fried?'#9c5514':'#c98f4e');
+  ctx.fillStyle=sg;
+  ctx.beginPath();ctx.moveTo(-s*0.85,s*0.25);
+  ctx.quadraticCurveTo(-s*0.55,-s*0.55,-s*0.1,-s*0.34);
+  ctx.quadraticCurveTo(s*0.35,-s*0.62,s*0.62,-s*0.2);
+  ctx.quadraticCurveTo(s*0.92,s*0.05,s*0.7,s*0.34);
+  ctx.quadraticCurveTo(s*0.25,s*0.58,-s*0.3,s*0.46);
+  ctx.quadraticCurveTo(-s*0.72,s*0.5,-s*0.85,s*0.25);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.strokeStyle='rgba(120,60,15,.55)';ctx.lineWidth=Math.max(1,s*0.05);
+  ctx.beginPath();ctx.moveTo(-s*0.6,s*0.15);ctx.quadraticCurveTo(0,-s*0.3,s*0.6,s*0.08);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(-s*0.45,s*0.36);ctx.quadraticCurveTo(s*0.05,s*0.02,s*0.52,s*0.3);ctx.stroke();
+  speckles(12,['rgba(255,232,170,.9)','rgba(140,75,20,.55)'],0.06,0.68);
+  oilSheen();
+ }else{
+  // 鹽酥雞塊：不規則酥脆麵衣、顆粒與油光
+  var pts=[[-0.72,-0.28],[-0.4,-0.6],[0.18,-0.66],[0.66,-0.38],[0.78,0.12],[0.48,0.55],[-0.05,0.68],[-0.58,0.48],[-0.8,0.08]];
+  var chg=ctx.createRadialGradient(-s*0.25,-s*0.3,s*0.12,0,0,s*0.95);
+  chg.addColorStop(0,fried?'#eda94f':'#f0c294');chg.addColorStop(0.6,c);chg.addColorStop(1,fried?'#8a4d12':'#c98f5b');
+  ctx.fillStyle=chg;ctx.beginPath();
+  pts.forEach(function(pt,i){
+   var px=pt[0]*s*(0.92+rnd(seed*7+i)*0.16),py=pt[1]*s*(0.92+rnd(seed*11+i)*0.16);
+   if(i===0)ctx.moveTo(px,py);else ctx.quadraticCurveTo(px,py,px*0.94,py*0.94);
+  });
+  ctx.closePath();ctx.fill();ctx.stroke();
+  // 麵衣酥脆凸起
+  for(var b2=0;b2<9;b2++){
+   var ba2=rnd(seed*13+b2*2.7)*6.28,bd2=(0.35+rnd(seed*19+b2)*0.5);
+   ctx.fillStyle=b2%2?'rgba(255,220,150,.75)':'rgba(150,85,25,.5)';
+   ctx.beginPath();ctx.arc(Math.cos(ba2)*bd2*s,Math.sin(ba2)*bd2*s*0.75,s*(0.09+rnd(seed+b2)*0.07),0,7);ctx.fill();
+  }
+  speckles(14,['rgba(255,238,190,.9)','rgba(110,55,12,.6)','rgba(70,35,8,.55)'],0.05,0.72);
+  oilSheen();
+ }
+ ctx.restore();
+}
+function drawMascot(x,y,r,t){
+ // 與其他三間店一致的醜綠豆店長：鼠尾草綠梨形身、奶白大肚皮、相連大白眼圈、
+ // 灰色小鳥喙、頭頂微笑小黃豆、細鳥腳、腳邊小綠豆、名牌
+ var u=r/38, bob=Math.sin(t*2.2)*1.6*u;
+ ctx.save();ctx.translate(x,y+bob);
+ ctx.fillStyle='rgba(138,108,72,.28)';ctx.beginPath();ctx.ellipse(0,44*u,35*u,7*u,0,0,7);ctx.fill();
+ [{bx:34,by:41},{bx:43,by:42}].forEach(function(b,idx){
+  ctx.fillStyle='#B7C48B';ctx.strokeStyle='#3E2723';ctx.lineWidth=1.4*u;
+  ctx.beginPath();ctx.ellipse(b.bx*u,b.by*u,4.2*u,3.1*u,idx===0?-0.2:0.2,0,7);ctx.fill();ctx.stroke();
+  ctx.fillStyle='#FFF9DF';ctx.beginPath();ctx.arc((b.bx-1.4)*u,(b.by-1)*u,1.1*u,0,7);ctx.fill();
+ });
+ ctx.strokeStyle='#3E2723';ctx.lineWidth=1.8*u;ctx.lineCap='round';
+ [-11,11].forEach(function(fx){
+  ctx.beginPath();ctx.moveTo(fx*u,33*u);ctx.lineTo(fx*u,43*u);
+  ctx.moveTo((fx-4)*u,44*u);ctx.lineTo(fx*u,43*u);ctx.lineTo((fx+4)*u,44*u);ctx.stroke();
+ });
+ ctx.rotate(Math.sin(t*0.9)*0.025);
+ // 左右小翅膀
+ ctx.fillStyle='#89966D';ctx.strokeStyle='#3E2723';ctx.lineWidth=2.1*u;
+ [-1,1].forEach(function(s){
+  ctx.beginPath();ctx.ellipse(s*34*u,11*u,11*u,5.5*u,s*0.55,0,7);ctx.fill();ctx.stroke();
+ });
+ // 鼠尾草綠圓潤梨形身體
+ var bodyGrad=ctx.createRadialGradient(-8*u,-12*u,5*u,0,5*u,44*u);
+ bodyGrad.addColorStop(0,'#99A67D');bodyGrad.addColorStop(0.75,'#86936A');bodyGrad.addColorStop(1,'#738059');
+ ctx.fillStyle=bodyGrad;ctx.strokeStyle='#3E2723';ctx.lineWidth=2.3*u;
+ ctx.beginPath();ctx.moveTo(0,-34*u);
+ ctx.bezierCurveTo(22*u,-34*u,35*u,-8*u,34*u,16*u);
+ ctx.bezierCurveTo(33*u,32*u,20*u,37*u,0,37*u);
+ ctx.bezierCurveTo(-20*u,37*u,-33*u,32*u,-34*u,16*u);
+ ctx.bezierCurveTo(-35*u,-8*u,-22*u,-34*u,0,-34*u);
+ ctx.closePath();ctx.fill();ctx.stroke();
+ // 奶油米白大肚皮（裁切在身體內）
+ ctx.save();ctx.clip();
+ var bellyGrad=ctx.createRadialGradient(0,14*u,4*u,0,18*u,32*u);
+ bellyGrad.addColorStop(0,'#FFFDF7');bellyGrad.addColorStop(0.75,'#FBF3DD');bellyGrad.addColorStop(1,'#EFE2C4');
+ ctx.fillStyle=bellyGrad;ctx.beginPath();ctx.ellipse(0,21*u,27*u,24*u,0,0,7);ctx.fill();
+ ctx.strokeStyle='rgba(134,147,106,.55)';ctx.lineWidth=1.2*u;
+ [[-8,12],[6,15],[-3,24],[10,22],[-11,20]].forEach(function(f){
+  ctx.beginPath();ctx.moveTo(f[0]*u,f[1]*u);ctx.lineTo((f[0]+0.5)*u,(f[1]+3.5)*u);ctx.stroke();
+ });
+ ctx.restore();
+ // 相連大白眼圈
+ ctx.fillStyle='#FFFFFF';ctx.strokeStyle='#3E2723';ctx.lineWidth=2*u;
+ [-11.5,11.5].forEach(function(ex){ctx.beginPath();ctx.arc(ex*u,-11*u,12.2*u,0,7);ctx.fill();ctx.stroke();});
+ ctx.lineWidth=1.7*u;ctx.beginPath();
+ ctx.moveTo(-14*u,-25.5*u);ctx.lineTo(-9*u,-26.5*u);
+ ctx.moveTo(9*u,-26.5*u);ctx.lineTo(14*u,-25.5*u);ctx.stroke();
+ ctx.strokeStyle='#E58A7B';ctx.lineWidth=1.3*u;
+ [-17,-14.5,14.5,17].forEach(function(bx){
+  ctx.beginPath();ctx.moveTo(bx*u,-4.5*u);ctx.lineTo((bx-0.8)*u,-2*u);ctx.stroke();
+ });
+ ctx.fillStyle='#2B211E';
+ ctx.beginPath();ctx.ellipse(-11.5*u,-10.5*u,2.8*u,1.9*u,-0.15,0,7);ctx.fill();
+ ctx.beginPath();ctx.ellipse(11.5*u,-11*u,3.1*u,2.3*u,0,0,7);ctx.fill();
+ ctx.fillStyle='#FFF';
+ ctx.beginPath();ctx.arc(-12.4*u,-11.6*u,0.9*u,0,7);ctx.arc(10.6*u,-12*u,0.9*u,0,7);ctx.fill();
+ // 灰色小鳥喙
+ ctx.fillStyle='#6E7478';ctx.strokeStyle='#3E2723';ctx.lineWidth=1.8*u;
+ ctx.beginPath();ctx.moveTo(0,-14.5*u);
+ ctx.quadraticCurveTo(6*u,-10*u,0,-5.5*u);
+ ctx.quadraticCurveTo(-6*u,-10*u,0,-14.5*u);ctx.fill();ctx.stroke();
+ ctx.beginPath();ctx.moveTo(-4.2*u,-10*u);ctx.lineTo(4.2*u,-10*u);ctx.stroke();
+ // 頭頂微笑小黃豆
+ ctx.fillStyle='#F7DF94';ctx.strokeStyle='#3E2723';ctx.lineWidth=1.8*u;
+ ctx.beginPath();ctx.ellipse(0,-37*u,8.2*u,5.8*u,0,0,7);ctx.fill();ctx.stroke();
+ ctx.fillStyle='#3E2723';
+ ctx.beginPath();ctx.arc(-2.6*u,-37.5*u,0.9*u,0,7);ctx.arc(2.6*u,-37.5*u,0.9*u,0,7);ctx.fill();
+ ctx.lineWidth=1.3*u;ctx.beginPath();ctx.arc(0,-36.5*u,1.8*u,0.1*Math.PI,0.9*Math.PI);ctx.stroke();
+ ctx.restore();
+ // 名牌（與其他店同款）
+ ctx.save();ctx.translate(x,y+54*u);
+ ctx.font='900 12px "Noto Sans TC",sans-serif';
+ var label='店長 醜綠豆',tw=Math.max(78,ctx.measureText(label).width+22);
+ ctx.fillStyle='rgba(255,253,249,.94)';ctx.strokeStyle='#3E2723';ctx.lineWidth=1.8;
+ rr(-tw/2,-11,tw,22,11);ctx.fill();ctx.stroke();
+ ctx.fillStyle='#3E2723';ctx.textAlign='center';ctx.textBaseline='middle';
+ ctx.fillText(label,0,1);ctx.restore();
+}
+function drawGauge(x,y,r){
+ ctx.save();ctx.translate(x,y);
+ ctx.fillStyle='#fff9eb';ctx.strokeStyle='#3b2214';ctx.lineWidth=2.5;
+ ctx.beginPath();ctx.arc(0,0,r,0,7);ctx.fill();ctx.stroke();
+ ctx.strokeStyle='#7fae5f';ctx.lineWidth=r*0.24;
+ ctx.beginPath();ctx.arc(0,0,r*0.78,Math.PI*0.75+Math.PI*1.5*0.75,Math.PI*0.75+Math.PI*1.5*0.92);ctx.stroke();
+ ctx.strokeStyle='#d8bd8d';
+ ctx.beginPath();ctx.arc(0,0,r*0.78,Math.PI*0.75,Math.PI*0.75+Math.PI*1.5*0.75);ctx.stroke();
+ ctx.strokeStyle='#c43622';
+ ctx.beginPath();ctx.arc(0,0,r*0.78,Math.PI*0.75+Math.PI*1.5*0.92,Math.PI*0.75+Math.PI*1.5);ctx.stroke();
+ var ang=Math.PI*0.75+Math.PI*1.5*Math.min(1,state.doneness/100);
+ ctx.strokeStyle='#3b2214';ctx.lineWidth=3;ctx.lineCap='round';
+ ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(Math.cos(ang)*r*0.72,Math.sin(ang)*r*0.72);ctx.stroke();
+ ctx.fillStyle='#3b2214';ctx.beginPath();ctx.arc(0,0,4,0,7);ctx.fill();
+ ctx.font='900 '+Math.round(r*0.52)+'px "Noto Sans TC",sans-serif';ctx.textAlign='center';
+ ctx.fillText(Math.round(state.doneness)+'%',0,r*0.62);
+ ctx.font='900 10px "Noto Sans TC",sans-serif';ctx.fillStyle='#6e472b';
+ ctx.fillText('熟度表',0,-r-7);
+ ctx.restore();
+}
+function draw(){
+ ctx.setTransform(DPR,0,0,DPR,0,0);
+ var t=state.time;
+ var bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#f7e8c8');bg.addColorStop(0.58,'#eed9ae');bg.addColorStop(0.59,'#a9743f');bg.addColorStop(1,'#8a5a2e');
+ ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle='rgba(120,84,48,.18)';ctx.lineWidth=1;
+ for(var i=1;i<8;i++){ctx.beginPath();ctx.moveTo(W*i/8,0);ctx.lineTo(W*i/8,H*0.58);ctx.stroke();}
+ ctx.strokeStyle='rgba(59,34,20,.35)';ctx.lineWidth=2;
+ for(var j=0;j<4;j++){ctx.beginPath();ctx.moveTo(0,H*(0.66+j*0.1));ctx.lineTo(W,H*(0.66+j*0.1));ctx.stroke();}
+ ctx.fillStyle='rgba(255,190,100,.20)';ctx.beginPath();ctx.ellipse(W*0.5,H*0.2,W*0.55,H*0.34,0,0,7);ctx.fill();
+
+ var potX=W*0.42,potY=H*0.46,potR=Math.min(W*0.30,H*0.34);
+ var ids=selectedIds();
+ var inPot=(state.phase==='frying'||state.phase==='draining');
+ if(state.fire>0&&state.phase!=='done'){
+  var fh=potR*(0.22+state.fire*0.1);
+  for(var f=-2;f<=2;f++){
+   var fx=potX+f*potR*0.32,fl=fh*(0.8+0.25*Math.sin(t*11+f*1.7));
+   var fg=ctx.createLinearGradient(0,potY+potR*0.72,0,potY+potR*0.72-fl);
+   fg.addColorStop(0,'rgba(255,120,30,.95)');fg.addColorStop(0.6,'rgba(255,180,60,.85)');fg.addColorStop(1,'rgba(255,230,150,0)');
+   ctx.fillStyle=fg;ctx.beginPath();
+   ctx.moveTo(fx-potR*0.13,potY+potR*0.74);
+   ctx.quadraticCurveTo(fx,potY+potR*0.74-fl,fx+potR*0.13,potY+potR*0.74);
+   ctx.closePath();ctx.fill();
+  }
+ }
+ ctx.fillStyle='rgba(59,34,20,.30)';ctx.beginPath();ctx.ellipse(potX,potY+potR*0.78,potR*1.08,potR*0.2,0,0,7);ctx.fill();
+ var potG=ctx.createLinearGradient(potX-potR,potY,potX+potR,potY);
+ potG.addColorStop(0,'#5a5a60');potG.addColorStop(0.35,'#9a9aa2');potG.addColorStop(0.55,'#6d6d74');potG.addColorStop(1,'#45454c');
+ ctx.fillStyle=potG;ctx.strokeStyle='#2b1a10';ctx.lineWidth=3;
+ ctx.beginPath();ctx.ellipse(potX,potY,potR,potR*0.78,0,0,7);ctx.fill();ctx.stroke();
+ var oilG=ctx.createRadialGradient(potX-potR*0.3,potY-potR*0.25,potR*0.1,potX,potY,potR*0.95);
+ oilG.addColorStop(0,'#f7c948');oilG.addColorStop(0.65,'#e39a26');oilG.addColorStop(1,'#b96f14');
+ ctx.fillStyle=oilG;ctx.beginPath();ctx.ellipse(potX,potY-potR*0.08,potR*0.88,potR*0.62,0,0,7);ctx.fill();
+ ctx.strokeStyle='rgba(255,240,190,.8)';ctx.lineWidth=2;
+ ctx.beginPath();ctx.ellipse(potX-potR*0.25,potY-potR*0.28,potR*0.4,potR*0.16,-0.25,Math.PI*1.05,Math.PI*1.75);ctx.stroke();
+ ctx.strokeStyle='#2b1a10';ctx.lineWidth=6;ctx.lineCap='round';
+ ctx.beginPath();ctx.moveTo(potX+potR*0.85,potY-potR*0.25);ctx.lineTo(potX+potR*1.32,potY-potR*0.62);ctx.stroke();
+
+ var spots=[[-0.45,-0.18],[0.05,-0.34],[0.5,-0.12],[-0.28,0.22],[0.3,0.2],[0.02,0.02]];
+ if(ids.length===0&&state.phase==='select'){
+  ctx.fillStyle='rgba(90,50,10,.75)';ctx.font='900 14px "Noto Sans TC",sans-serif';ctx.textAlign='center';
+  ctx.fillText(state.mode==='free'?'自由選料，下鍋開炸！':'選好料，下鍋開炸！',potX,potY+5);
+ }
+ if(state.phase!=='season'&&state.phase!=='done'){
+  var allPieces=[];
+  ids.forEach(function(id,idx){
+   var it=itemById(id),n=(it.pieces||5)+(qtyOf(id)-1)*3;
+   for(var pi=0;pi<n;pi++){
+    var seed=idx*31+pi*7+id.length*13;
+    var ang=rnd(seed*3.7)*6.283,rad=Math.sqrt(rnd(seed*5.9));
+    allPieces.push({it:it,seed:seed,
+     x:potX+Math.cos(ang)*rad*potR*0.66,
+     y:potY-potR*0.08+Math.sin(ang)*rad*potR*0.4,
+     s:potR*(it.shape==='bean'?0.17:0.185)*(0.85+rnd(seed*8.3)*0.35),
+     rot:(rnd(seed*9.1)-0.5)*1.7,phase:pi*1.37+idx*2.1});
+   }
+  });
+  allPieces.sort(function(a,b){return a.y-b.y;});
+  allPieces.forEach(function(pc){
+   var bob=inPot?Math.sin(t*6+pc.phase)*2.6:0;
+   drawFoodPiece(pc.it,pc.x,pc.y+bob,pc.s,pc.rot,pc.seed);
+   if(inPot&&state.fire>0){
+    for(var b=0;b<3;b++){
+     var ba=t*3.4+b*2.1+pc.phase,br=pc.s*(0.75+0.2*Math.sin(t*7+b+pc.phase));
+     ctx.fillStyle='rgba(255,246,200,'+(0.4+0.35*Math.abs(Math.sin(t*5+b+pc.phase)))+')';
+     ctx.beginPath();ctx.arc(pc.x+Math.cos(ba)*br,pc.y+bob+Math.sin(ba)*br*0.5,1.6+((b+pc.seed)%3)*0.8,0,7);ctx.fill();
+    }
+   }
+  });
+ }
+ if(inPot&&state.fire>0){
+  ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=3;ctx.lineCap='round';
+  for(var s2=0;s2<4;s2++){
+   var sx=potX+(s2-1.5)*potR*0.36,sy=potY-potR*0.55-((t*26+s2*17)%34);
+   ctx.beginPath();ctx.moveTo(sx,sy);ctx.quadraticCurveTo(sx+7,sy-13,sx,sy-26);ctx.stroke();
+  }
+ }
+ if(state.phase==='season'||state.phase==='done'){
+  var bx=W*0.30,by=H*0.74,bw=potR*1.4,bh=potR*1.02;
+  ctx.fillStyle='rgba(59,34,20,.3)';ctx.beginPath();ctx.ellipse(bx,by+bh*0.6,bw*0.64,bh*0.16,0,0,7);ctx.fill();
+  // 紙袋後片（開口）
+  var backG=ctx.createLinearGradient(bx-bw/2,by,bx+bw/2,by);
+  backG.addColorStop(0,'#c99a5b');backG.addColorStop(0.5,'#e2bc82');backG.addColorStop(1,'#b98548');
+  ctx.fillStyle=backG;ctx.strokeStyle='#7a4a1c';ctx.lineWidth=2.5;
+  ctx.beginPath();ctx.moveTo(bx-bw/2,by-bh*0.34);ctx.lineTo(bx+bw/2,by-bh*0.34);
+  ctx.lineTo(bx+bw*0.42,by+bh*0.58);ctx.lineTo(bx-bw*0.42,by+bh*0.58);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.fillStyle='#8a5f30';ctx.beginPath();ctx.ellipse(bx,by-bh*0.34,bw/2,bh*0.11,0,0,7);ctx.fill();
+  // 竹籤（插在內容物中，露出袋口）
+  ctx.strokeStyle='#c99a5b';ctx.lineWidth=3;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(bx+bw*0.18,by-bh*0.3);ctx.lineTo(bx+bw*0.42,by-bh*0.92);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(bx-bw*0.05,by-bh*0.32);ctx.lineTo(bx-bw*0.3,by-bh*0.85);ctx.stroke();
+  // 內容物：多塊食物堆出袋口（看得到內容物）
+  var mound=[];
+  ids.forEach(function(id,idx){
+   var it=itemById(id),vis=Math.min((it.pieces||5)+(qtyOf(id)-1)*2,8);
+   for(var pi=0;pi<vis;pi++){
+    var seed=idx*41+pi*11+id.length*7;
+    var ang=rnd(seed*4.3)*6.283,rad=Math.sqrt(rnd(seed*6.1));
+    mound.push({it:it,seed:seed,
+     x:bx+Math.cos(ang)*rad*bw*0.36,
+     y:by-bh*0.4+Math.sin(ang)*rad*bh*0.2-(1-rad)*bh*0.1,
+     s:potR*0.175*(0.85+rnd(seed*8.7)*0.35),rot:(rnd(seed*9.4)-0.5)*1.8});
+   }
+  });
+  mound.sort(function(a,b){return a.y-b.y;});
+  mound.forEach(function(pc){drawFoodPiece(pc.it,pc.x,pc.y,pc.s,pc.rot,pc.seed);});
+  // 竹籤上的鹽酥雞塊
+  if(ids.indexOf('chicken')>=0)drawFoodPiece(itemById('chicken'),bx+bw*0.34,by-bh*0.78,potR*0.17,0.4,99);
+  // 九層塔葉鋪在內容物上
+  if(state.seasons.basil){
+   for(var lf=0;lf<11;lf++){
+    var lx=bx+Math.sin(lf*2.4)*bw*0.38,ly=by-bh*0.46+((lf*13)%26);
+    ctx.save();ctx.translate(lx,ly);ctx.rotate(lf*0.85);
+    var lg=ctx.createLinearGradient(-10,0,10,0);lg.addColorStop(0,'#2f6423');lg.addColorStop(0.5,'#4d8c3a');lg.addColorStop(1,'#2f6423');
+    ctx.fillStyle=lg;ctx.strokeStyle='rgba(30,70,20,.7)';ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(-11,0);ctx.quadraticCurveTo(0,-7,11,0);ctx.quadraticCurveTo(0,7,-11,0);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.strokeStyle='rgba(220,255,200,.6)';ctx.beginPath();ctx.moveTo(-9,0);ctx.lineTo(9,0);ctx.stroke();
+    ctx.restore();
+   }
+   if(state.basilSizzle>0){ctx.fillStyle='rgba(90,45,10,.9)';ctx.font='900 12px "Noto Sans TC",sans-serif';ctx.textAlign='center';ctx.fillText('滋滋滋！',bx,by-bh*0.98);}
+  }
+  // 調味粉末灑在內容物上
+  function dust(n,color,rad){
+   ctx.fillStyle=color;
+   for(var d2=0;d2<n;d2++){
+    var dx=bx+Math.sin(d2*3.3+rad)*bw*0.4,dy=by-bh*0.52+((d2*11)%30);
+    ctx.beginPath();ctx.arc(dx,dy,rad,0,7);ctx.fill();
+   }
+  }
+  if(state.seasons.chili)dust(20,'rgba(196,54,34,.9)',2.1);
+  if(state.seasons.pepper)dust(16,'rgba(90,60,30,.85)',1.6);
+  if(state.seasons.garlic){
+   ctx.fillStyle='#eec96e';
+   for(var g2=0;g2<14;g2++)ctx.fillRect(bx+Math.sin(g2*4.2)*bw*0.38,by-bh*0.52+((g2*10)%28),5.5,3.2);
+  }
+  // 紙袋前片（只遮下半，內容物露出）
+  var bagG=ctx.createLinearGradient(bx-bw/2,by,bx+bw/2,by);
+  bagG.addColorStop(0,'#d9b078');bagG.addColorStop(0.5,'#efd3a0');bagG.addColorStop(1,'#c99a5b');
+  ctx.fillStyle=bagG;ctx.strokeStyle='#7a4a1c';ctx.lineWidth=2.5;
+  ctx.beginPath();ctx.moveTo(bx-bw*0.47,by-bh*0.14);
+  ctx.quadraticCurveTo(bx,by+bh*0.02,bx+bw*0.47,by-bh*0.14);
+  ctx.lineTo(bx+bw*0.42,by+bh*0.58);ctx.lineTo(bx-bw*0.42,by+bh*0.58);ctx.closePath();ctx.fill();ctx.stroke();
+  // 袋口摺邊
+  ctx.fillStyle='rgba(160,110,55,.55)';
+  ctx.beginPath();ctx.moveTo(bx-bw*0.47,by-bh*0.14);
+  ctx.quadraticCurveTo(bx,by+bh*0.02,bx+bw*0.47,by-bh*0.14);
+  ctx.lineTo(bx+bw*0.45,by-bh*0.02);ctx.quadraticCurveTo(bx,by+bh*0.13,bx-bw*0.45,by-bh*0.02);
+  ctx.closePath();ctx.fill();
+  ctx.strokeStyle='rgba(122,74,28,.4)';ctx.lineWidth=1.4;
+  [-0.28,0.28].forEach(function(off){ctx.beginPath();ctx.moveTo(bx+off*bw,by+bh*0.08);ctx.lineTo(bx+off*bw*0.9,by+bh*0.54);ctx.stroke();});
+  ctx.fillStyle='#c43622';ctx.font='900 15px "Noto Serif TC",serif';ctx.textAlign='center';
+  ctx.fillText('鹽酥雞',bx,by+bh*0.34);
+  ctx.fillStyle='#7a4a1c';ctx.font='900 10px "Noto Sans TC",sans-serif';
+  ctx.fillText('醜綠豆職人',bx,by+bh*0.5);
+ }
+ drawGauge(52,64,34);
+ drawMascot(W-62,H*0.52,Math.min(46,W*0.125),t);
+}
+
+var lastTs=0;
+function loop(ts){
+ var ugbRect=canvas.parentElement.getBoundingClientRect();
+ if(Math.abs(ugbRect.width-W)>1||Math.abs(ugbRect.height-H)>1)resize();
+ var dt=Math.min(0.05,(ts-lastTs)/1000||0.016);lastTs=ts;state.time+=dt;
+ var targetTemp=[28,130,175,205][state.fire];
+ if(state.phase==='frying'||state.phase==='draining'){
+  state.temp+=(targetTemp-state.temp)*Math.min(1,dt*0.9);
+ }else{
+  state.temp+=(28-state.temp)*Math.min(1,dt*0.25);
+ }
+ if(state.phase==='frying'&&state.fire>0){
+  var rate=[0,2.2,4.6,7.5][state.fire];
+  state.doneness=Math.min(125,state.doneness+rate*dt);
+  if(state.doneness>=75&&state.doneness<=92&&Math.floor(state.doneness)!==Math.floor(state.doneness-rate*dt))beep(980,0.07,'sine',0.035);
+  renderButtons();
+ }
+ if(state.phase==='draining'){
+  state.drainTimer-=dt;
+  if(state.drainTimer<=0){
+   state.phase='season';
+   setHint(state.mode==='free'?'瀝油完成！自由調味，再裝袋出餐！':'瀝油完成！依訂單加調味，再裝袋出餐！');
+   renderButtons();
+  }
+ }
+ if(state.basilSizzle>0)state.basilSizzle-=dt;
+ draw();
+ requestAnimationFrame(loop);
+}
+resize();state.order=currentOrder();showModeScreen();requestAnimationFrame(loop);
+window.addEventListener('orientationchange',function(){setTimeout(resize,120);});
+
+window.__ugbFriedChicken={state:state,selectItem:selectItem,startFry:startFry,liftOut:liftOut,addSeasoning:addSeasoning,serve:serve,nextOrder:nextOrder,draw:draw,setMode:setMode,showModeScreen:showModeScreen};
+})();
+</script>
+<script id="ugb-back-street-js">
+(function(){
+  var btn=document.getElementById('ugb-back-street');
+  if(!btn)return;
+  var fallbackTimer=null;
+  window.addEventListener('message',function(e){
+    if(e&&e.data&&e.data.type==='ugb-back-ack'&&fallbackTimer){
+      clearTimeout(fallbackTimer);fallbackTimer=null;
+    }
+  });
+  btn.addEventListener('click',function(){
+    var inIframe=false;
+    try{inIframe=!!(window.parent&&window.parent!==window);}catch(e){inIframe=true;}
+    if(inIframe){
+      try{window.parent.postMessage({type:'ugb-back-to-street'},'*');}catch(e){}
+      fallbackTimer=setTimeout(function(){window.location.href='index.html';},450);
+    }else{
+      window.location.href='index.html';
+    }
+  });
+})();
+</script>
+
+<style id="ugb-tut-css">
+.ugb-tut-hidden{display:none!important}
+#ugb-tut-tab{position:fixed;left:6px;top:46%;transform:translateY(-50%);z-index:9999;writing-mode:vertical-rl;letter-spacing:3px;padding:12px 7px;border-radius:999px;background:#fff8ea;color:#3E2723;border:2.5px solid #3E2723;font-size:13px;font-weight:900;font-family:inherit;line-height:1;box-shadow:0 3px 0 #3E2723;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#ugb-tut-tab:active{transform:translateY(-50%) translateX(1px);box-shadow:none}
+#ugb-tut-overlay{position:fixed;inset:0;z-index:10002;background:rgba(43,28,18,.58);display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box}
+#ugb-tut-card{width:min(92vw,402px);max-height:92dvh;overflow-y:auto;background:linear-gradient(180deg,#fffdf4,#fff3da);border:3px solid #3E2723;border-radius:24px;box-shadow:0 14px 34px rgba(43,28,18,.45);padding:18px 18px 16px;box-sizing:border-box;color:#3E2723;font-family:inherit}
+#ugb-tut-head{display:flex;align-items:center;gap:12px}
+#ugb-tut-head svg{width:92px;height:90px;aspect-ratio:46/45;flex:0 0 auto}
+#ugb-tut-kicker{font-size:12px;font-weight:900;letter-spacing:2px;color:#729B53}
+#ugb-tut-shop{font-size:21px;font-weight:900;line-height:1.25;margin-top:2px}
+#ugb-tut-count{font-size:12.5px;font-weight:800;color:#8a6d4f;margin-top:3px}
+#ugb-tut-step{margin-top:14px;background:#fffdf7;border:2px solid #e8d5ae;border-radius:18px;padding:16px;min-height:98px;box-sizing:border-box}
+#ugb-tut-icon{font-size:34px;line-height:1}
+#ugb-tut-title{font-size:18px;font-weight:900;margin-top:8px}
+#ugb-tut-text{font-size:16px;font-weight:650;line-height:1.65;margin-top:6px;color:#4a3524}
+#ugb-tut-dots{display:flex;justify-content:center;gap:7px;margin:14px 0 12px}
+.ugb-tut-dot{width:9px;height:9px;border-radius:50%;background:#e0cda3;border:1.5px solid #b99b67}
+.ugb-tut-dot-on{background:#729B53;border-color:#3E2723}
+#ugb-tut-btns{display:flex;gap:9px;align-items:stretch}
+.ugb-tut-btn{min-height:50px;border-radius:999px;border:2.5px solid #3E2723;font-size:15px;font-weight:900;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;padding:0 14px}
+#ugb-tut-skip{background:transparent;color:#7a5c3e;border-color:#c9ab7c;box-shadow:none}
+#ugb-tut-prev{background:#fff8ea;color:#3E2723;box-shadow:0 3px 0 #3E2723}
+#ugb-tut-next{flex:1;background:#729B53;color:#fff;box-shadow:0 3px 0 #3E2723;font-size:16px}
+.ugb-tut-btn:active{transform:translateY(2px);box-shadow:none}
+</style>
+
+<button type="button" id="ugb-tut-tab" aria-label="重看新手教學">📖 教學</button>
+<div id="ugb-tut-overlay" class="ugb-tut-hidden" role="dialog" aria-modal="true" aria-label="新手教學">
+  <div id="ugb-tut-card">
+    <div id="ugb-tut-head"><svg viewBox="0 0 120 118" width="92" height="90" preserveAspectRatio="xMidYMid meet" role="img" aria-label="店長醜綠豆" style="flex:0 0 auto;width:92px;height:90px;aspect-ratio:46/45">
+<defs><radialGradient id="ugbTutBody" cx="42%" cy="30%" r="80%"><stop offset="0%" stop-color="#9ea989"/><stop offset="55%" stop-color="#869273"/><stop offset="100%" stop-color="#6d785c"/></radialGradient>
+<radialGradient id="ugbTutBelly" cx="50%" cy="35%" r="75%"><stop offset="0%" stop-color="#fffdf7"/><stop offset="60%" stop-color="#fbf4e2"/><stop offset="100%" stop-color="#f7e5ab"/></radialGradient></defs>
+<ellipse cx="60" cy="13" rx="14" ry="9" fill="#f7e29a" stroke="#3b2a20" stroke-width="2.4" transform="rotate(-8 60 13)"/>
+<path d="M52 12 q3 3 6 0 M63 11 q3 3 6 0" stroke="#3b2a20" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+<path d="M60 20 C82 20 97 38 96 60 C95 82 80 93 60 93 C40 93 25 82 24 60 C23 38 38 20 60 20 Z" fill="url(#ugbTutBody)" stroke="#3b2a20" stroke-width="2.6"/>
+<ellipse cx="60" cy="71" rx="27" ry="21" fill="url(#ugbTutBelly)"/>
+<path d="M50 62 l1 4 M64 66 l1 4 M56 76 l1 4" stroke="rgba(134,147,106,.55)" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M27 58 q-9 8 -5 18 q8 -1 12 -10 Z" fill="#869273" stroke="#3b2a20" stroke-width="2.2"/>
+<path d="M93 58 q9 8 5 18 q-8 -1 -12 -10 Z" fill="#869273" stroke="#3b2a20" stroke-width="2.2"/>
+<circle cx="47" cy="44" r="13.5" fill="#fffdf7" stroke="#3b2a20" stroke-width="2.2"/>
+<circle cx="73" cy="44" r="13.5" fill="#fffdf7" stroke="#3b2a20" stroke-width="2.2"/>
+<circle cx="49" cy="46" r="5" fill="#2b1c12"/><circle cx="71" cy="46" r="5" fill="#2b1c12"/>
+<circle cx="51" cy="44" r="1.8" fill="#fff"/><circle cx="73" cy="44" r="1.8" fill="#fff"/>
+<path d="M38 29 q7 -5 13 -1 M82 29 q-7 -5 -13 -1" stroke="#3b2a20" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+<path d="M33 56 l7 3 M33 61 l7 2 M87 56 l-7 3 M87 61 l-7 2" stroke="#e58e73" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M52 55 L68 55 L60 65 Z" fill="#5a636b" stroke="#3b2a20" stroke-width="2" stroke-linejoin="round"/>
+<path d="M48 93 v7 M42 103 l6 -3 6 3 M72 93 v7 M66 103 l6 -3 6 3" stroke="#3b2a20" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<ellipse cx="29" cy="101" rx="7" ry="5" fill="#c5cf8e" stroke="#3b2a20" stroke-width="1.8"/>
+<ellipse cx="91" cy="101" rx="7" ry="5" fill="#c5cf8e" stroke="#3b2a20" stroke-width="1.8"/>
+</svg>
+      <div><div id="ugb-tut-kicker">店長 醜綠豆 帶路</div><div id="ugb-tut-shop"></div><div id="ugb-tut-count"></div></div>
+    </div>
+    <div id="ugb-tut-step"><div id="ugb-tut-icon"></div><div id="ugb-tut-title"></div><div id="ugb-tut-text"></div></div>
+    <div id="ugb-tut-dots"></div>
+    <div id="ugb-tut-btns">
+      <button type="button" class="ugb-tut-btn" id="ugb-tut-skip">跳過教學</button>
+      <button type="button" class="ugb-tut-btn" id="ugb-tut-prev">‹ 上一步</button>
+      <button type="button" class="ugb-tut-btn" id="ugb-tut-next">下一步 ›</button>
+    </div>
+  </div>
+</div>
+
+<script id="ugb-tut-js">
+(function(){
+  var KEY="ugb-tutorial-friedchicken-v1", SHOP="4號店《鹽酥雞職人》", STEPS=[["👋","選模式","點餐照訂單，自由隨你搭。"],["🍗","選料下鍋","一份多塊，自由模式可加量。"],["🔥","看熟度","金黃區起鍋，太晚會焦。"],["🧂","瀝油調味","胡椒鹽、辣椒粉、九層塔、蒜酥。"],["🛍️","裝袋出餐","裝袋露出內容物，看評價。"]];
+  var overlay=document.getElementById('ugb-tut-overlay');
+  var tab=document.getElementById('ugb-tut-tab');
+  if(!overlay||!tab)return;
+  var icon=document.getElementById('ugb-tut-icon');
+  var title=document.getElementById('ugb-tut-title');
+  var text=document.getElementById('ugb-tut-text');
+  var count=document.getElementById('ugb-tut-count');
+  var dots=document.getElementById('ugb-tut-dots');
+  var prev=document.getElementById('ugb-tut-prev');
+  var next=document.getElementById('ugb-tut-next');
+  var skip=document.getElementById('ugb-tut-skip');
+  document.getElementById('ugb-tut-shop').textContent=SHOP;
+  var idx=0;
+  STEPS.forEach(function(){var d=document.createElement('span');d.className='ugb-tut-dot';dots.appendChild(d);});
+  function render(){
+    var s=STEPS[idx];
+    icon.textContent=s[0]; title.textContent=s[1]; text.textContent=s[2];
+    count.textContent='新手教學 第 '+(idx+1)+' / '+STEPS.length+' 步';
+    prev.style.display=idx===0?'none':'';
+    next.textContent=idx===STEPS.length-1?'開始營業！':'下一步 ›';
+    skip.textContent=idx===STEPS.length-1?'關閉':'跳過教學';
+    var ds=dots.children;
+    for(var i=0;i<ds.length;i++){ds[i].className='ugb-tut-dot'+(i===idx?' ugb-tut-dot-on':'');}
+  }
+  function markSeen(){try{localStorage.setItem(KEY,'1');}catch(e){}}
+  function open(){idx=0;render();overlay.classList.remove('ugb-tut-hidden');}
+  function close(){markSeen();overlay.classList.add('ugb-tut-hidden');}
+  next.addEventListener('click',function(){if(idx<STEPS.length-1){idx++;render();}else{close();}});
+  prev.addEventListener('click',function(){if(idx>0){idx--;render();}});
+  skip.addEventListener('click',close);
+  tab.addEventListener('click',open);
+  ['pointerdown','touchstart','click'].forEach(function(ev){
+    overlay.addEventListener(ev,function(e){e.stopPropagation();});
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&!overlay.classList.contains('ugb-tut-hidden'))close();
+  });
+  var seen=false;
+  try{seen=localStorage.getItem(KEY)==='1';}catch(e){}
+  if(!seen){setTimeout(open,350);}
+})();
+</script>
+
+
+<!-- ===== v41 成就系統（共用模組） ===== -->
+<style id="ugb-ach-style">
+.hidden{display:none!important}
+#ugb-ach-toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);z-index:9999;max-width:min(92vw,420px);background:linear-gradient(180deg,#fff8e1,#ffe9a8);color:#3b2214;border:2px solid #d9a441;border-radius:16px;padding:12px 16px;font-weight:900;font-size:14px;line-height:1.5;text-align:center;box-shadow:0 10px 28px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+#ugb-ach-toast.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
+#ugb-ach-toast button{margin-top:6px;min-height:36px;padding:6px 16px;border-radius:999px;border:1.5px solid #3b2214;background:#3b2214;color:#fff3cf;font-weight:900;cursor:pointer}
+.ugb-ach-wall{margin-top:14px;background:linear-gradient(180deg,#fffaf0,#f7ead2);border:2px solid #d4b88c;border-radius:18px;padding:14px;box-shadow:0 6px 18px rgba(59,34,20,.15)}
+.ugb-ach-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.ugb-ach-head h2{font-size:16px;font-weight:900;color:#3b2214;margin:0}
+.ugb-ach-count{font-size:12px;font-weight:900;color:#7a4a12;background:#ffe9a8;border:1.5px solid #d9a441;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.ugb-ach-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.ugb-ach-card{background:#fffdf8;border:1.5px solid #e3d3ae;border-radius:14px;padding:10px;min-width:0}
+.ugb-ach-card.unlocked{border-color:#d9a441;background:linear-gradient(180deg,#fffbe9,#fff3cf);box-shadow:0 3px 10px rgba(217,164,65,.35)}
+.ugb-ach-card.locked{opacity:.82}
+.ugb-ach-top{display:flex;align-items:center;gap:7px}
+.ugb-ach-icon{font-size:22px;line-height:1;flex:none}
+.ugb-ach-card.locked .ugb-ach-icon{filter:grayscale(1)}
+.ugb-ach-name{font-size:13.5px;font-weight:900;color:#3b2214;line-height:1.25}
+.ugb-ach-check{margin-left:auto;flex:none;font-size:12px;font-weight:900;color:#8a5a00}
+.ugb-ach-desc{font-size:11.5px;font-weight:700;color:#6e472b;line-height:1.45;margin-top:5px}
+.ugb-ach-bar{height:8px;border-radius:999px;background:#eadfc6;overflow:hidden;margin-top:7px}
+.ugb-ach-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#e0a83c,#f2c14e)}
+.ugb-ach-prog{font-size:11px;font-weight:900;color:#7a4a12;margin-top:4px;text-align:right}
+@media(max-width:380px){.ugb-ach-name{font-size:12.5px}.ugb-ach-desc{font-size:11px}}
+</style>
+<script>
+(function(){
+'use strict';
+var KEY='ugb-ach-stats-v1';
+function loadStats(){try{var d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&typeof d==='object')return{servedByShop:d.servedByShop||{},perfect:d.perfect||0,celebrated:Array.isArray(d.celebrated)?d.celebrated:[]};}catch(e){}return{servedByShop:{},perfect:0,celebrated:[]};}
+function saveStats(s){try{localStorage.setItem(KEY,JSON.stringify(s));}catch(e){}}
+function readJSON(k){try{var d=JSON.parse(localStorage.getItem(k)||'null');return(d&&typeof d==='object')?d:{};}catch(e){return{};}}
+function num(v){var n=Number(v);return isFinite(n)&&n>0?n:0;}
+function metrics(){
+ var mochi=readJSON('mochi-save-v1'),noodle=readJSON('xiaomian-best'),fried=readJSON('friedchicken-save-v1');
+ var omeletteBest=0;try{var raw=localStorage.getItem('omelette-best');if(raw){raw=raw.trim();omeletteBest=raw.charAt(0)==='{'?num((JSON.parse(raw)||{}).bestRevenue):num(raw);}}catch(e){}
+ var s=loadStats(),sb=s.servedByShop||{};
+ var mochiServed=Math.max(num(mochi.totalServed),num(sb.mochi));
+ var noodleBowls=Math.max(num(noodle.bowlsServed),num(sb.noodle));
+ var friedServed=Math.max(num(fried.served),num(sb.fried));
+ var omeletteServed=num(sb.omelette);
+ var recipes=Array.isArray(mochi.unlockedRecipes)?mochi.unlockedRecipes.length:num(mochi.unlockedRecipes);
+ var shops=(mochiServed>0?1:0)+((omeletteServed>0||omeletteBest>0)?1:0)+(noodleBowls>0?1:0)+(friedServed>0?1:0);
+ return{
+  total:mochiServed+omeletteServed+noodleBowls+friedServed,
+  shops:shops,mochiServed:mochiServed,stack:num(mochi.bestInfiniteStack),recipes:recipes,
+  omeletteBest:omeletteBest,noodleBowls:noodleBowls,noodleBest:num(noodle.bestScore),
+  friedBest:num(fried.best),friedServed:friedServed,perfect:num(s.perfect),
+  revenue:num(mochi.totalRevenue)+omeletteBest+num(noodle.totalRevenue)+num(fried.revenue)
+ };
+}
+var DEFS=[
+ {id:'first',icon:'🎉',name:'開張大吉',desc:'任一間店完成第一份出餐',key:'total',goal:1},
+ {id:'tour',icon:'🏮',name:'四店巡禮',desc:'四間店都出餐過',key:'shops',goal:4},
+ {id:'mochi5',icon:'🍡',name:'千層熟手',desc:'千層麻糬出餐 5 份',key:'mochiServed',goal:5},
+ {id:'stack16',icon:'🗼',name:'疊高高手',desc:'無限疊高達到 16 層',key:'stack',goal:16},
+ {id:'stack30',icon:'🏔️',name:'摩天千層',desc:'無限疊高達到 30 層',key:'stack',goal:30},
+ {id:'recipes',icon:'📖',name:'食譜收藏家',desc:'解鎖全部 6 道食譜',key:'recipes',goal:6},
+ {id:'omelette200',icon:'🥞',name:'蛋餅達人',desc:'蛋餅最高營業額達 $200',key:'omeletteBest',goal:200},
+ {id:'omelette500',icon:'👑',name:'蛋餅大亨',desc:'蛋餅最高營業額達 $500',key:'omeletteBest',goal:500},
+ {id:'noodle10',icon:'🍜',name:'小麵十碗',desc:'重慶小麵出餐 10 碗',key:'noodleBowls',goal:10},
+ {id:'noodle95',icon:'🌶️',name:'麻辣高手',desc:'小麵最高分達 95 分',key:'noodleBest',goal:95},
+ {id:'fried100',icon:'🍗',name:'鹽酥雞滿分',desc:'鹽酥雞點餐模式拿到 100 分',key:'friedBest',goal:100},
+ {id:'fried10',icon:'🧺',name:'炸物十份',desc:'鹽酥雞出餐 10 份',key:'friedServed',goal:10},
+ {id:'perfect3',icon:'💯',name:'百分職人',desc:'任一間店拿到 100 分共 3 次',key:'perfect',goal:3},
+ {id:'revenue1000',icon:'💰',name:'財源廣進',desc:'四店營收合計達 $1,000',key:'revenue',goal:1000},
+ {id:'total50',icon:'🏆',name:'出餐五十份',desc:'四間店總出餐達 50 份',key:'total',goal:50}
+];
+function evaluate(){var m=metrics();return DEFS.map(function(d){var cur=Math.min(Math.floor(m[d.key]||0),d.goal);return{id:d.id,icon:d.icon,name:d.name,desc:d.desc,goal:d.goal,cur:cur,unlocked:cur>=d.goal};});}
+var toastTimer=null;
+function showUnlockToast(list){
+ if(!list.length)return;
+ var el=document.getElementById('ugb-ach-toast');
+ if(!el){el=document.createElement('div');el.id='ugb-ach-toast';document.body.appendChild(el);}
+ var names=list.slice(0,3).map(function(a){return a.icon+' '+a.name;}).join('、');
+ var extra=list.length>3?' 等 '+list.length+' 個成就':'';
+ el.innerHTML='🏆 成就解鎖！<br>'+names+extra+'<br><button type="button" id="ugb-ach-toast-ok">太棒了</button>';
+ el.classList.add('show');
+ var btn=document.getElementById('ugb-ach-toast-ok');
+ if(btn)btn.onclick=function(){el.classList.remove('show');};
+ clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove('show');},5200);
+}
+function checkNewUnlocks(announce){
+ var s=loadStats(),list=evaluate(),fresh=list.filter(function(a){return a.unlocked&&s.celebrated.indexOf(a.id)<0;});
+ if(fresh.length){fresh.forEach(function(a){s.celebrated.push(a.id);});saveStats(s);if(announce!==false)showUnlockToast(fresh);}
+ return list;
+}
+function recordServe(shop,opts){
+ var s=loadStats();s.servedByShop=s.servedByShop||{};
+ s.servedByShop[shop]=num(s.servedByShop[shop])+1;
+ if(opts&&opts.perfect)s.perfect=num(s.perfect)+1;
+ saveStats(s);
+ setTimeout(function(){checkNewUnlocks(true);renderWall();},450);
+}
+var lastSig='';
+function renderWall(){
+ var grid=document.getElementById('ugb-ach-grid');if(!grid)return;
+ var list=evaluate(),sig=JSON.stringify(list);
+ if(sig===lastSig)return;lastSig=sig;
+ var done=list.filter(function(a){return a.unlocked;}).length;
+ var cnt=document.getElementById('ugb-ach-count');if(cnt)cnt.textContent='已解鎖 '+done+' / '+list.length;
+ grid.innerHTML=list.map(function(a){
+  var pct=Math.round(a.cur/a.goal*100);
+  return '<div class="ugb-ach-card '+(a.unlocked?'unlocked':'locked')+'">'
+   +'<div class="ugb-ach-top"><span class="ugb-ach-icon">'+a.icon+'</span><span class="ugb-ach-name">'+a.name+'</span>'
+   +(a.unlocked?'<span class="ugb-ach-check">✓ 已解鎖</span>':'')+'</div>'
+   +'<div class="ugb-ach-desc">'+a.desc+'</div>'
+   +'<div class="ugb-ach-bar"><div class="ugb-ach-fill" style="width:'+pct+'%"></div></div>'
+   +'<div class="ugb-ach-prog">'+a.cur+' / '+a.goal+'</div></div>';
+ }).join('');
+}
+window.UGBAch={evaluate:evaluate,recordServe:recordServe,checkNewUnlocks:checkNewUnlocks,renderWall:renderWall,metrics:metrics};
+function init(){renderWall();setTimeout(function(){checkNewUnlocks(true);renderWall();},700);
+ window.addEventListener('focus',function(){renderWall();checkNewUnlocks(true);});
+ window.addEventListener('storage',function(){lastSig='';renderWall();});
+ setInterval(renderWall,2500);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+
+<!-- ===== v43 每日訂單・三任務＋特殊客人（共用模組） ===== -->
+<style id="ugb-daily-style">
+.hidden{display:none!important}
+#ugb-daily-toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);z-index:10000;max-width:min(92vw,420px);background:linear-gradient(180deg,#fff8e1,#ffe9a8);color:#3b2214;border:2px solid #d9a441;border-radius:16px;padding:12px 16px;font-weight:900;font-size:14px;line-height:1.55;text-align:center;box-shadow:0 10px 28px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+#ugb-daily-toast.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
+#ugb-daily-toast button{margin-top:6px;min-height:36px;padding:6px 16px;border-radius:999px;border:1.5px solid #3b2214;background:#3b2214;color:#fff3cf;font-weight:900;cursor:pointer}
+.ugb-daily{margin-top:14px;background:linear-gradient(180deg,#fff6df,#ffe9bd);border:2px solid #d9a441;border-radius:18px;padding:14px;box-shadow:0 6px 18px rgba(59,34,20,.18)}
+.ugb-daily-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ugb-daily-head h2{font-size:16px;font-weight:900;color:#3b2214;margin:0}
+.ugb-daily-badges{display:flex;gap:6px;flex-wrap:wrap}
+.ugb-daily-badge{font-size:12px;font-weight:900;color:#7a4a12;background:#fffdf8;border:1.5px solid #d9a441;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.ugb-daily-task{margin-top:10px;background:#fffdf8;border:1.5px solid #e3c98a;border-radius:14px;padding:12px}
+.ugb-daily-task.guest{border:2px solid #c98a2d;background:linear-gradient(180deg,#fffdf4,#fff0cf);box-shadow:0 4px 14px rgba(201,138,45,.25)}
+.ugb-daily-task.done{border-color:#8fbf6f;background:#f4fbe9}
+.ugb-daily-title{font-size:15px;font-weight:900;color:#3b2214;line-height:1.4}
+.ugb-daily-desc{font-size:12.5px;font-weight:700;color:#6e472b;line-height:1.55;margin-top:4px}
+.ugb-daily-bar{height:10px;border-radius:999px;background:#eadfc6;overflow:hidden;margin-top:9px}
+.ugb-daily-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#e0a83c,#f2c14e);transition:width .3s}
+.ugb-daily-task.done .ugb-daily-fill{background:linear-gradient(90deg,#6fae4e,#93c96b)}
+.ugb-daily-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;flex-wrap:wrap}
+.ugb-daily-prog{font-size:12.5px;font-weight:900;color:#7a4a12}
+.ugb-daily-state{font-size:12.5px;font-weight:900;color:#3f6b2f}
+.ugb-daily-go{margin-top:11px;width:100%;min-height:46px;border-radius:999px;border:2px solid #3b2214;background:linear-gradient(180deg,#e8a33d,#d9822b);color:#fff9eb;font-size:14.5px;font-weight:900;cursor:pointer;text-shadow:0 1px 2px rgba(59,34,20,.45);box-shadow:0 4px 12px rgba(217,130,43,.4)}
+.ugb-daily-go:active{transform:translateY(1px)}
+.ugb-daily-full{margin-top:10px;background:#3b2214;color:#ffe9a8;border-radius:12px;padding:9px 12px;font-size:12.5px;font-weight:900;line-height:1.6;text-align:center}
+@media(max-width:380px){.ugb-daily-title{font-size:14px}.ugb-daily-desc{font-size:12px}}
+</style>
+<script>
+(function(){
+'use strict';
+var KEY='ugb-daily-v1';
+var ALL_BONUS=100;
+var MILESTONES=[[3,150],[7,400],[14,800],[30,2000]];
+var SHOPS=['mochi','omelette','noodle','fried'];
+var TASKS=[
+ {id:'mochi-serve2',shop:'mochi',file:'mochishop.html',shopName:'1號店・千層麻糬工坊',icon:'🍡',title:'千層麻糬出餐 2 份',desc:'到 1 號店完成 2 份千層麻糬出餐。',metric:'served_mochi',goal:2,unit:'份',reward:60},
+ {id:'mochi-score90',shop:'mochi',file:'mochishop.html',shopName:'1號店・千層麻糬工坊',icon:'🍡',title:'麻糬訂單拿到 90 分',desc:'到 1 號店出餐一份，訂單分數達 90 分以上。',metric:'best_mochi',goal:90,unit:'分',reward:80},
+ {id:'mochi-layers8',shop:'mochi',file:'mochishop.html',shopName:'1號店・千層麻糬工坊',icon:'🗼',title:'疊出 8 層千層',desc:'到 1 號店出餐一份 8 層以上的千層麻糬。',metric:'layers_mochi',goal:8,unit:'層',reward:80},
+ {id:'omelette-serve2',shop:'omelette',file:'chineseomelette.html',shopName:'2號店・古早味蛋餅職人',icon:'🥞',title:'古早味蛋餅出餐 2 份',desc:'到 2 號店煎好並出餐 2 份蛋餅。',metric:'served_omelette',goal:2,unit:'份',reward:60},
+ {id:'omelette-score85',shop:'omelette',file:'chineseomelette.html',shopName:'2號店・古早味蛋餅職人',icon:'🥞',title:'蛋餅拿到 85 分',desc:'到 2 號店出餐一份，得分達 85 分以上。',metric:'best_omelette',goal:85,unit:'分',reward:80},
+ {id:'omelette-revenue120',shop:'omelette',file:'chineseomelette.html',shopName:'2號店・古早味蛋餅職人',icon:'💰',title:'蛋餅今日營收 $120',desc:'到 2 號店出餐，今日累計營收達 $120。',metric:'revenue_omelette',goal:120,unit:'元',reward:70},
+ {id:'noodle-serve2',shop:'noodle',file:'spicynoodle.html',shopName:'3號店・重慶小麵職人',icon:'🍜',title:'重慶小麵出餐 2 碗',desc:'到 3 號店煮好並出餐 2 碗小麵。',metric:'served_noodle',goal:2,unit:'碗',reward:60},
+ {id:'noodle-score90',shop:'noodle',file:'spicynoodle.html',shopName:'3號店・重慶小麵職人',icon:'🌶️',title:'小麵拿到 90 分',desc:'到 3 號店出餐一碗，總分達 90 分以上。',metric:'best_noodle',goal:90,unit:'分',reward:90},
+ {id:'noodle-revenue160',shop:'noodle',file:'spicynoodle.html',shopName:'3號店・重慶小麵職人',icon:'💰',title:'小麵今日營收 $160',desc:'到 3 號店出餐，今日累計營收達 $160。',metric:'revenue_noodle',goal:160,unit:'元',reward:70},
+ {id:'fried-serve2',shop:'fried',file:'friedchicken.html',shopName:'4號店・鹽酥雞職人',icon:'🍗',title:'鹽酥雞出餐 2 份',desc:'到 4 號店炸好並出餐 2 份（點餐或自由模式都可以）。',metric:'served_fried',goal:2,unit:'份',reward:60},
+ {id:'fried-score90',shop:'fried',file:'friedchicken.html',shopName:'4號店・鹽酥雞職人',icon:'🍗',title:'鹽酥雞拿到 90 分',desc:'到 4 號店出餐一份，得分達 90 分以上。',metric:'best_fried',goal:90,unit:'分',reward:90},
+ {id:'fried-revenue200',shop:'fried',file:'friedchicken.html',shopName:'4號店・鹽酥雞職人',icon:'💰',title:'鹽酥雞今日營收 $200',desc:'到 4 號店出餐，今日累計營收達 $200。',metric:'revenue_fried',goal:200,unit:'元',reward:70}
+];
+var GUESTS=[
+ {name:'美食評論家 阿霞',icon:'🕵️',line:'「聽說這裡藏著職人手藝，我要親自鑑定！」',doneLine:'阿霞眼睛一亮：「這水準，值得寫一篇專欄！」'},
+ {name:'夜市老饕 阿國',icon:'🧢',line:'「我吃遍夜市，能讓我點頭的可不多。」',doneLine:'阿國豎起大拇指：「有夜市老店的靈魂！」'},
+ {name:'美食部落客 小莓',icon:'📸',line:'「今天要拍給十萬粉絲看，拜託拿出真本事！」',doneLine:'小莓邊拍邊讚：「這篇一定爆紅！」'},
+ {name:'觀光客 Ken',icon:'🧳',line:'「朋友說這是必吃名店，我專程搭車來的！」',doneLine:'Ken 驚呼：「Worth the trip！太值得了！」'},
+ {name:'鄰居阿嬤 金花嬸',icon:'👵',line:'「囝仔，我嘴很挑喔，好吃我天天來。」',doneLine:'金花嬸笑瞇瞇：「賀呷！明天我帶姐妹來。」'},
+ {name:'大胃王 阿哲',icon:'🏋️',line:'「份量和味道我都要，別讓我失望！」',doneLine:'阿哲拍拍肚子：「滿足！這才是職人份量！」'}
+];
+var GUEST_TASKS={
+ mochi:[
+  {kind:'score95',title:'麻糬訂單拿到 95 分',metric:'best_mochi',goal:95,unit:'分',reward:150},
+  {kind:'layers10',title:'疊出 10 層千層',metric:'layers_mochi',goal:10,unit:'層',reward:140}],
+ omelette:[
+  {kind:'score92',title:'蛋餅拿到 92 分',metric:'best_omelette',goal:92,unit:'分',reward:150},
+  {kind:'revenue200',title:'蛋餅今日營收 $200',metric:'revenue_omelette',goal:200,unit:'元',reward:140}],
+ noodle:[
+  {kind:'score95',title:'小麵拿到 95 分',metric:'best_noodle',goal:95,unit:'分',reward:150},
+  {kind:'serve3',title:'重慶小麵出餐 3 碗',metric:'served_noodle',goal:3,unit:'碗',reward:140}],
+ fried:[
+  {kind:'score95',title:'鹽酥雞拿到 95 分',metric:'best_fried',goal:95,unit:'分',reward:150},
+  {kind:'revenue300',title:'鹽酥雞今日營收 $300',metric:'revenue_fried',goal:300,unit:'元',reward:140}]
+};
+var SHOP_META={
+ mochi:{file:'mochishop.html',shopName:'1號店・千層麻糬工坊'},
+ omelette:{file:'chineseomelette.html',shopName:'2號店・古早味蛋餅職人'},
+ noodle:{file:'spicynoodle.html',shopName:'3號店・重慶小麵職人'},
+ fried:{file:'friedchicken.html',shopName:'4號店・鹽酥雞職人'}
+};
+function pad(n){return (n<10?'0':'')+n;}
+function dateKey(d){d=d||new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function shiftKey(key,days){var p=key.split('-');var d=new Date(Number(p[0]),Number(p[1])-1,Number(p[2]));d.setDate(d.getDate()+days);return dateKey(d);}
+function dayNum(key){var p=key.split('-');return Math.floor(Date.UTC(Number(p[0]),Number(p[1])-1,Number(p[2]))/86400000);}
+function taskFor(key){var day=dayNum(key);return TASKS[((day*5+3)%TASKS.length+TASKS.length)%TASKS.length];}
+function tasksFor(key){
+ var day=dayNum(key),legacy=taskFor(key),li=SHOPS.indexOf(legacy.shop);
+ var shop2=SHOPS[(li+1+(((day%2)+2)%2))%4];
+ var rest=SHOPS.filter(function(s){return s!==legacy.shop&&s!==shop2;});
+ var shop3=rest[((day%2)+2)%2];
+ var pool=TASKS.filter(function(t){return t.shop===shop2;});
+ var task2=pool[((day%3)+3)%3];
+ var guest=GUESTS[((day%GUESTS.length)+GUESTS.length)%GUESTS.length];
+ var gt=GUEST_TASKS[shop3][((day%2)+2)%2],meta=SHOP_META[shop3];
+ var guestTask={id:'guest-'+shop3+'-'+gt.kind,shop:shop3,file:meta.file,shopName:meta.shopName,icon:guest.icon,guest:true,guestName:guest.name,guestLine:guest.line,guestDoneLine:guest.doneLine,
+  title:'特殊客人・'+guest.name+'：'+gt.title,desc:guest.line+' 到 '+meta.shopName+' 完成「'+gt.title+'」，獎勵加倍喔！',metric:gt.metric,goal:gt.goal,unit:gt.unit,reward:gt.reward};
+ return [legacy,task2,guestTask];
+}
+function num(v){var n=Number(v);return isFinite(n)&&n>0?n:0;}
+function load(){
+ try{var d=JSON.parse(localStorage.getItem(KEY)||'null');
+  if(d&&typeof d==='object')return{date:d.date||'',stats:(d.stats&&typeof d.stats==='object')?d.stats:{},
+   completedDate:d.completedDate||'',lastCompleted:d.lastCompleted||'',streak:num(d.streak),totalReward:num(d.totalReward),celebratedDate:d.celebratedDate||'',
+   doneDate:d.doneDate||'',doneIds:Array.isArray(d.doneIds)?d.doneIds.slice():[],fullDate:d.fullDate||'',
+   lastFullDate:d.lastFullDate||d.lastCompleted||'',fullDays:(d.fullDays!=null?num(d.fullDays):num(d.streak)),
+   claimed:Array.isArray(d.claimed)?d.claimed.slice():[]};
+ }catch(e){}
+ return{date:'',stats:{},completedDate:'',lastCompleted:'',streak:0,totalReward:0,celebratedDate:'',doneDate:'',doneIds:[],fullDate:'',lastFullDate:'',fullDays:0,claimed:[]};
+}
+function save(s){try{localStorage.setItem(KEY,JSON.stringify(s));}catch(e){}}
+function normalize(s,today){
+ if(s.date!==today){s.date=today;s.stats={};}
+ if(s.doneDate!==today){
+  s.doneIds=(s.completedDate===today)?[taskFor(today).id]:[];
+  s.doneDate=today;
+ }
+ return s;
+}
+function effectiveStreak(s,today){return (s.lastFullDate===today||s.lastFullDate===shiftKey(today,-1))?s.streak:0;}
+function status(now){
+ var today=dateKey(now),s=normalize(load(),today),tasks=tasksFor(today);
+ var items=tasks.map(function(t){
+  var cur=Math.min(Math.floor(num(s.stats[t.metric])),t.goal);
+  return{task:t,cur:cur,goal:t.goal,done:s.doneIds.indexOf(t.id)>=0||cur>=t.goal};
+ });
+ var doneCount=items.filter(function(i){return i.done;}).length;
+ var next=null;
+ for(var i=0;i<MILESTONES.length;i++){if(s.claimed.indexOf(MILESTONES[i][0])<0){next=MILESTONES[i];break;}}
+ return{today:today,tasks:items,doneCount:doneCount,allDone:doneCount===3,streak:effectiveStreak(s,today),totalReward:s.totalReward,fullDays:s.fullDays,nextMilestone:next,state:s};
+}
+var toastTimer=null;
+function showToast(lines){
+ var el=document.getElementById('ugb-daily-toast');
+ if(!el){el=document.createElement('div');el.id='ugb-daily-toast';document.body.appendChild(el);}
+ el.innerHTML=lines.join('<br>')+'<br><button type="button" id="ugb-daily-toast-ok">太棒了</button>';
+ el.classList.add('show');
+ var btn=document.getElementById('ugb-daily-toast-ok');
+ if(btn)btn.onclick=function(){el.classList.remove('show');};
+ clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove('show');},6500);
+}
+function creditMochiCoins(reward){
+ try{var raw=localStorage.getItem('mochi-save-v1');if(!raw)return;var d=JSON.parse(raw);if(d&&typeof d==='object'){d.coins=num(d.coins)+reward;localStorage.setItem('mochi-save-v1',JSON.stringify(d));}}catch(e){}
+}
+function checkComplete(announce,now){
+ var st=status(now),s=st.state,credit=0,lines=[];
+ st.tasks.forEach(function(i){
+  if(i.done&&s.doneIds.indexOf(i.task.id)<0){
+   s.doneIds.push(i.task.id);credit+=i.task.reward;
+   lines.push('✓ '+i.task.icon+' '+i.task.title+'<br>獎勵 +'+i.task.reward+' 🪙');
+   if(i.task.guest&&i.task.guestDoneLine)lines.push(i.task.guestDoneLine);
+  }
+ });
+ if(st.allDone&&s.fullDate!==st.today){
+  s.fullDate=st.today;credit+=ALL_BONUS;
+  if(s.lastFullDate!==st.today){
+   s.streak=(s.lastFullDate===shiftKey(st.today,-1))?num(s.streak)+1:1;
+   s.lastFullDate=st.today;s.fullDays=num(s.fullDays)+1;
+  }
+  s.completedDate=st.today;s.lastCompleted=st.today;
+  lines.push('🎉 三任務全勤！額外獎勵 +'+ALL_BONUS+' 🪙・連續全勤 '+effectiveStreak(s,st.today)+' 天');
+  MILESTONES.forEach(function(m){
+   if(s.fullDays>=m[0]&&s.claimed.indexOf(m[0])<0){
+    s.claimed.push(m[0]);credit+=m[1];
+    lines.push('🏆 累計全勤 '+m[0]+' 天，週獎勵 +'+m[1]+' 🪙');
+   }
+  });
+ }
+ if(credit>0){s.totalReward=num(s.totalReward)+credit;creditMochiCoins(credit);}
+ save(s);
+ if(announce!==false&&lines.length)showToast(['📅 每日任務完成！'].concat(lines));
+ return status(now);
+}
+function record(shop,opts,now){
+ opts=opts||{};
+ var today=dateKey(now),s=normalize(load(),today),st=s.stats;
+ st['served_'+shop]=num(st['served_'+shop])+1;
+ st.total=num(st.total)+1;
+ if(opts.score!=null)st['best_'+shop]=Math.max(num(st['best_'+shop]),Math.floor(num(opts.score)));
+ if(opts.revenue!=null)st['revenue_'+shop]=num(st['revenue_'+shop])+Math.floor(num(opts.revenue));
+ if(opts.layers!=null)st['layers_'+shop]=Math.max(num(st['layers_'+shop]),Math.floor(num(opts.layers)));
+ save(s);
+ setTimeout(function(){checkComplete(true);renderCard();},650);
+}
+function renderCard(now){
+ var card=document.getElementById('ugb-daily-card');if(!card)return null;
+ var st=checkComplete(false,now);
+ var set=function(id,txt){var e=document.getElementById(id);if(e)e.textContent=txt;};
+ set('ugb-daily-date',st.today.slice(5).replace('-','/')+' 每日三任務');
+ set('ugb-daily-streak','🔥 連續全勤 '+st.streak+' 天');
+ set('ugb-daily-reward-total','🪙 獎勵累計 '+st.totalReward);
+ st.tasks.forEach(function(i,idx){
+  var t=i.task,pct=Math.round(i.cur/i.goal*100);
+  var box=document.getElementById('ugb-daily-task-'+idx);
+  if(box){box.classList.toggle('guest',!!t.guest);box.classList.toggle('done',i.done);}
+  set('ugb-daily-title-'+idx,(i.done?'✓ ':'')+t.icon+' '+t.title);
+  set('ugb-daily-desc-'+idx,t.desc+'完成獎勵 +'+t.reward+' 金幣。');
+  set('ugb-daily-prog-'+idx,'進度 '+i.cur+' / '+i.goal+' '+t.unit);
+  set('ugb-daily-state-'+idx,i.done?'✓ 已完成':'尚未完成');
+  var fill=document.getElementById('ugb-daily-fill-'+idx);if(fill)fill.style.width=pct+'%';
+  var go=document.getElementById('ugb-daily-go-'+idx);
+  if(go){go.dataset.game=t.file;go.dataset.title=t.shopName;go.textContent=i.done?'✓ 已完成・再去逛逛 '+t.shopName:'前往 '+t.shopName+' ▶';}
+ });
+ var fullTxt=st.allDone?'🎉 今日三任務全勤完成，額外獎勵已入帳，明天換新任務！':'三任務全部完成，額外全勤獎勵 +'+ALL_BONUS+' 金幣（目前 '+st.doneCount+' / 3）';
+ if(st.nextMilestone)fullTxt+='<br>🏆 累計全勤 '+st.fullDays+' 天・下個週獎勵：滿 '+st.nextMilestone[0]+' 天 +'+st.nextMilestone[1]+' 金幣';
+ else fullTxt+='<br>🏆 累計全勤 '+st.fullDays+' 天・週獎勵已全部領完，太厲害了！';
+ var fullEl=document.getElementById('ugb-daily-full');if(fullEl)fullEl.innerHTML=fullTxt;
+ return st;
+}
+window.UGBDaily={record:record,status:status,checkComplete:checkComplete,renderCard:renderCard,taskFor:taskFor,tasksFor:tasksFor,dateKey:dateKey,TASKS:TASKS};
+function init(){
+ renderCard();
+ setTimeout(function(){checkComplete(true);renderCard();},900);
+ window.addEventListener('focus',function(){checkComplete(true);renderCard();});
+ window.addEventListener('storage',function(){renderCard();});
+ setInterval(renderCard,3000);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+</body>
+</html>
